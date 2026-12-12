@@ -99,11 +99,45 @@ function bindHighlight(map) {
   update(false);
 }
 
-async function load() {
-  const response = await fetch("./data/rail.json");
-  if (!response.ok) throw new Error("铁路数据加载失败");
-  return decodeRailData(await response.json());
+// Promise.all preserves the build order even when later parts arrive first.
+function mergeRailShards(parts) {
+  const {core, stations, fareTables} = Object.assign({}, ...parts);
+  const collect = key => parts.flatMap(part => part[key] ?? []);
+  return {
+    ...core, stations,
+    timetable: {...core.timetable, trips: collect("trips")},
+    fares: {...fareTables, pairs: collect("pairs"), rows: collect("rows")}
+  };
 }
+
+class RailShardError extends Error {}
+
+async function load() {
+  const shards = {
+  "./data/rail-core.json": "sha256-efwWpFWySDClEFfn9mavnZutrwGgs1QYF7cnCXNs0w0=",
+  "./data/rail-stations.json": "sha256-Zexfp6xsRbT6dTz00zRimBKuW4AOFxw+ObKujfe8aSQ=",
+  "./data/rail-fare-tables.json": "sha256-uH7oF/MXLvXyv3O0yxN7bgPP6WgZ8KOQDHKz5LvmHjc=",
+  "./data/rail-trips-01.json": "sha256-1J72L3/v0NU3ogXuSXn8Abd9UIwd6KzsXjzUVHKlIYk=",
+  "./data/rail-trips-02.json": "sha256-iJpmjk62Q7fMHekRfZpttvZJwzkTQrFgJU/5GdHQ2mI=",
+  "./data/rail-trips-03.json": "sha256-1tTPhYRzMJdmg+30xDX/WxNkaNdhwQgNao9LKBAmJqU=",
+  "./data/rail-pairs-01.json": "sha256-nj59qUDWoEg14bzejxEUGxkw1uEqNLcrnul2PHuegA8=",
+  "./data/rail-pairs-02.json": "sha256-8ivcOgbJRizadaoALH2kjTGPfy+0EXts3zbZKnLjPm4=",
+  "./data/rail-rows-01.json": "sha256-rHUOeLtHj0mr8T9m8GV+QKEMKOPSzIwo4ajLYpaCkqE=",
+  "./data/rail-rows-02.json": "sha256-S5NLdXFwLU3uEmB4YFTZbPNmQ1t1e3liugWeAlKR6xQ="
+};
+  const parts = await Promise.all(Object.entries(shards).map(async ([path, integrity]) => {
+    try {
+      const response = await fetch(path, {integrity});
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      return await response.json();
+    } catch (cause) {
+      throw new RailShardError("铁路数据分片 " + path.split("/").pop() + " 加载失败，请检查网络后刷新重试。", {cause});
+    }
+  }));
+  return decodeRailData(mergeRailShards(parts));
+}
+
+if (typeof module !== "undefined") module.exports = mergeRailShards;
 
 function tomorrowChina() {
   const today = new Intl.DateTimeFormat("sv-SE", {timeZone: "Asia/Shanghai"}).format(new Date());
@@ -718,8 +752,8 @@ function createApp(data) {
 
 load().then(data => {
   globalThis.railwayApp = createApp(data);
-}).catch(() => {
-  $("coverage").textContent = "铁路数据无法加载。请检查 data 目录，或使用本地静态服务器。";
-  $("map-notice").textContent = "铁路数据未能加载。";
+}).catch(error => {
+  $("coverage").textContent = "铁路数据无法加载，请检查网络后刷新重试。";
+  $("map-notice").textContent = error instanceof RailShardError ? error.message : "铁路数据初始化失败，请刷新重试。";
   $("map-notice").hidden = false;
 });
