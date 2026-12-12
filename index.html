@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#050810">
+  <title>中国铁路图</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/icon-192.svg">
+  <meta name="apple-mobile-web-app-title" content="中国铁路线路图">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="vendor/maplibre-gl.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="./vendor/maplibre-gl.js"></script>
+  <script defer src="./decode.js"></script>
+  <script defer src="./register.js"></script>
+  <script defer src="data/adapters/ai.js"></script>
+  <script defer src="routes.js"></script>
+  <script defer src="map.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main id="dashboard">
+    <div id="map" aria-label="全国铁路交互地图"></div>
+    <div id="map-notice" role="status" hidden></div>
+    <header class="top">
+      <div class="brand"><i aria-hidden="true">◈</i><div><h1>中国铁路图</h1><span>CHINA RAILWAY MAP</span></div></div>
+      <form id="search" class="glass" autocomplete="off">
+        <div class="station-field"><label for="from">出发地</label><input id="from" role="combobox" aria-autocomplete="list" aria-controls="from-matches" aria-expanded="false" placeholder="地点 / 车站" required><div id="from-matches" class="suggestions" role="listbox" hidden></div></div>
+        <button id="swap" type="button" class="icon swap" aria-label="交换出发站和到达站" title="互换车站">⇄</button>
+        <div class="station-field"><label for="to">到达地</label><input id="to" role="combobox" aria-autocomplete="list" aria-controls="to-matches" aria-expanded="false" placeholder="地点 / 车站" required><div id="to-matches" class="suggestions" role="listbox" hidden></div></div>
+        <div class="date-field"><label for="date">出发日期</label><input type="date" id="date" required></div>
+        <label class="visually-hidden" for="service-filter">列车类型</label>
+        <select id="service-filter">
+          <option value="all">全部列车</option>
+          <option value="high">高铁动车 G/D/C</option>
+          <option value="conventional">普速 K/T/Z 等</option>
+        </select>
+        <label class="student-toggle"><input type="checkbox" id="student-ticket" aria-describedby="student-rule">学生票</label>
+        <button class="primary" type="submit">查线路 <span aria-hidden="true">↗</span></button>
+      </form>
+    </header>
+    <section id="panel" class="glass panel" aria-label="铁路线路和查询结果">
+      <div id="sheet-head">
+        <div id="sheet-handle" role="slider" tabindex="0" aria-label="抽屉高度" aria-controls="panel-body"
+          aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35"><span></span></div>
+        <div class="tabs" role="group" aria-label="抽屉视图">
+          <button type="button" data-view="network" class="current">线路总览</button>
+          <button type="button" data-view="results">查询方案</button>
+          <button type="button" id="panel-collapse" aria-controls="panel-body">收起</button>
+          <button type="button" id="panel-expand" aria-controls="panel-body">全屏</button>
+        </div>
+      </div>
+      <div id="panel-body">
+        <details id="highlight-settings">
+          <summary>高亮调节</summary>
+          <div class="highlight-sliders">
+            <label for="highlight-width">线宽 <output id="highlight-width-value" for="highlight-width">3 px</output></label>
+            <input id="highlight-width" type="range" min="1" max="12" step="0.5" value="3">
+            <label for="highlight-opacity">发光 / 不透明度 <output id="highlight-opacity-value" for="highlight-opacity">100%</output></label>
+            <input id="highlight-opacity" type="range" min="30" max="100" step="1" value="100">
+          </div>
+        </details>
+        <div id="network">
+          <div id="legend" aria-label="线路颜色图例">
+            <span><i class="blue"></i>G 高铁</span><span><i class="pink"></i>D 动车</span>
+            <span><i class="green"></i>普速</span>
+          </div>
+          <div class="line-filters" role="group" aria-label="筛选线路">
+            <label class="visually-hidden" for="line-filter">线路名称</label>
+            <input id="line-filter" type="search" placeholder="筛选线路名称">
+          </div>
+          <div id="lines" class="scroll"></div>
+        </div>
+        <div id="results" hidden>
+          <div id="results-head"><p id="result-status" role="status">选择出发站和到达站以查询列车方案。</p>
+            <div id="result-options" hidden><label for="sort">排序</label><select id="sort"><option value="fast">最快</option><option value="changes">最少换乘</option><option value="cheap">最便宜</option></select></div>
+            <div class="legend" id="leg-legend" aria-label="行程分段颜色图例" hidden></div>
+            <div id="summary-analysis" hidden></div>
+          </div>
+          <div id="cards" class="scroll"></div>
+        </div>
+      </div>
+    </section>
+    <aside class="map-tools" aria-label="地图控制">
+      <button type="button" id="reset-north" class="icon glass" aria-label="地图朝北" title="地图朝北">◇</button>
+      <button type="button" id="basemap" class="icon glass" aria-label="切换底图" title="切换底图">▱</button>
+      <button type="button" id="locate" class="icon glass" aria-label="回到全国视图" title="回到全国视图">⌖</button>
+      <div class="zoom-controls glass"><button type="button" id="zoom-in" class="icon" aria-label="放大">+</button><button type="button" id="zoom-out" class="icon" aria-label="缩小">−</button></div>
+    </aside>
+    <footer class="status glass">
+      <div id="coverage">正在加载覆盖数据</div>
+      <div id="student-rule" hidden>学生票价为按规则从公布价计算，实际以 12306 为准。</div>
+      <details class="fare-rules"><summary>票价来源与学生票规则</summary>
+        <p>公布价来自铁路 12306，按静态快照展示，记录日期见方案。携程、去哪儿的执行价参考可能包含服务费。</p>
+        <p>学生票适用于全日制普通高校学生，每学年 4 次，全年随时可用（不再限寒暑假）；乘车前须完成学生优惠资质核验，限学校与家庭所在地之间购票。</p>
+        <p>动车组二等座、一等座和动卧按公布价的 75% 计算。普速硬座按 50% 计算，硬卧为硬卧全价减硬座全价的 50%。学生票价下限为公布价的 40%，尾数取到最接近的 0.5 元。</p>
+      </details>
+      <div>时刻与运营状态按时刻表模拟。<a href="https://www.12306.cn/" target="_blank" rel="noopener">12306 官网 ↗</a></div>
+    </footer>
+    <noscript>请启用 JavaScript 以查询线路。</noscript>
+  </main>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="night" cx="48%" cy="46%" r="70%">
+      <stop stop-color="#112e4a"/>
+      <stop offset="1" stop-color="#050810"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse" x="16" y="16">
+      <path d="M0 48V0H48" fill="none" stroke="#36688a" stroke-width="2" opacity=".3"/>
+    </pattern>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <g id="rail" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="23">
+      <path d="M112 183H165Q183 183 196 196L316 316Q329 329 347 329H400" stroke="#ff8578"/>
+      <path d="M131 368V345Q131 328 144 315L190 269Q203 256 220 256H292Q309 256 322 243L368 197Q381 184 381 167V144" stroke="#39e2fa"/>
+      <g fill="#f4fdff" stroke-width="9">
+        <g stroke="#fc9b7f">
+          <circle cx="112" cy="183" r="17"/><circle cx="400" cy="329" r="17"/>
+        </g>
+        <g stroke="#46e6ff">
+          <circle cx="131" cy="368" r="21"/><circle cx="381" cy="144" r="21"/>
+        </g>
+        <circle cx="256" cy="256" r="44" stroke="#051829" stroke-width="12"/>
+        <circle cx="256" cy="256" r="23" fill="#0a2138" stroke="#3de6fe"/>
+      </g>
+    </g>
+  </defs>
+  <rect width="512" height="512" fill="url(#night)"/>
+  <rect width="512" height="512" fill="url(#grid)"/>
+  <g transform="translate(256 256) scale(1.24) translate(-256 -256)">
+    <use href="#rail" filter="url(#glow)" opacity=".9"/>
+    <use href="#rail"/>
+  </g>
+</svg>
