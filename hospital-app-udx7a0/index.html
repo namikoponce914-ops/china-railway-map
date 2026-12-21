@@ -1,0 +1,1054 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3d7ffa">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="医院挂号">
+<meta name="application-name" content="医院挂号">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEXklEQVR4nO3dS1IUQRDG8ZqJuQmgXsAIWXgXBfUO6sIVDzkE1+F1BL1Lu8CYIMQPpunMrMqq/y9m3dOd9ZFdNf1g9f7HVID/2UxkA8K69g6gXYQDEuGARDggbQoTUggbsgGF0wokwgGJcEBiQgqJzgGJ1QokOgckwgGJCSkkOgckwgGJ1QokOgckJqSQ6ByQCAckwgGpxdXK1UntPajh8HvtPXhk9e5rE/G4Oq29By05/FZ7D0op1cNBJp5WNyXVwkEsdlcrInUmpCRjllrliu4cxGKJ4BaynqYS9iEZC12dxg3WNAWeVq7Pwr6qZ5FlDAoHyTAUVsyIcJAMczEldQ8HyXASUFjfcJAMV97ldVytkIwA12ddrFaQjlc4bs6dNox/+ZXaJRwkI5hTwTmtQFqXqdh+aBtV3Jwbj2OZmrwTDC9jPpScViAZh+P2p+32MIN58ekckHjirS+mo0nngLQ2XPvcXtQ+muHdXlguZukckAgHJCak3bEbUDoHpE3tHYj2dtnzyncjPeQ90LWVhbHYbqTxfBgO6CinFZNkbDdluLWWDTEhHWQs/2JCujunZIwQuM7D4TqE3eej83BgiYFWK4MwHNAhJqRjYUKKAIQDEuGARDggbSYmpH0xHFA6ByTCAYlwQCIckAgHJFYrvTEc0Hz3kDZ1oXzWzjR+f+FjyU4rTSVjrnT3F2YKR67KKomOIk04EtX0WVmOxfSdYG6yVHN3jkfEO8GgjPXcSn9t4177x5UgHKiFcEDiBuPucD8HArBa6c1YqxXUQjggMSHtDhNSBCAckFit9IbVCiIwIe0OE1IEIByQCAckViu94Z1g0JiQIgDhgJQgHOmeItxR+8eVIBwlQx3nSnFEPGVfgWsyRnwn2N1Jjr+2ZyU6ijThuJeoso+ly3e+93PMqq/3U2W5BnuuZJ0DkQgHJFYrvRlxtYJ4hAMS4YBEOCBxP0d3DF9SSzY6w3MriEA4IBEOSExIu8MvpAiwzvB265dzvaTe5vV6wwGlc0DqPxxOf99ttg1bOf5rwkLmA9l0MuwGtP/Occ9wOJtOhqlRwlGM7u8dJxllwGsr3Y8u11YQgV9Iu8MvpAhgGY43Xww3hpewHQI6B6ThVit9sx1NJqR9MR1N49PK68+228MM5sVnzgGJcECyDwdnlio8ys5T9p3wGEeX08qrTx5bheRUcK85B/kI41dqJqSQHMNB8wjgWmTfzkE+XHmXdz1NxfVzcOx7AMM6OPYduCnmBmPyYS6mpEETUvJhKKyYcasV8mEisoyhS1nysVBwAVf7Hyv8fv7rMv47czs4qvCllk/Z7/7Zr3Goee0fVRijqZTVXo3OsfWbFvKkun9FlcOxRUoeaqSzthKOh8YMSiOBeGi196G5cKARXJWFxHMrkOgckAgHJJ54g0TngEQ4ILFagUTngMSEFBKdAxLhgEQ4ILFagcSEFBKnFUiEAxLhgEQ4IPFOMEh0DkiEAxLhgEQ4IP0BGG6s0LLHzJkAAAAASUVORK5CYII=">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<title>医院挂号</title>
+<style>
+:root{
+  --blue:#347aff; --dark:#283140; --gray:#858b95; --line:#ebedf1; --bg:#f5f7fa; --mint:#0fac82;
+  --safe:env(safe-area-inset-bottom,0px); --top:env(safe-area-inset-top,0px);
+  font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  color:var(--dark); background:#e6ebf3; font-synthesis:weight; -webkit-text-size-adjust:100%
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body,h1,h2,h3,p,dl,dd,ul,ol{margin:0}
+body{height:100vh;height:100dvh;display:grid;place-items:center;overflow:hidden}
+button,input,textarea,select{font:inherit;color:inherit;min-width:0}
+button{border:0;background:none;padding:0;cursor:pointer;min-width:44px;min-height:44px}
+button:active:not(:disabled){filter:brightness(.94);opacity:.86}
+button:disabled{cursor:default}
+:focus-visible{outline:2px solid #0066da;outline-offset:-2px}
+input,textarea,select{font-size:16px;max-width:100%}
+textarea{resize:vertical}
+svg{display:block;flex:none}
+h1,h2,h3,strong,b{font-weight:600}
+h1{font-size:18px}
+h2{font-size:17px}
+h3{font-size:16px}
+small{font-size:13px}
+[hidden]{display:none!important}
+#app{position:relative;display:flex;flex-direction:column;width:min(100vw,430px);height:100%;overflow:hidden;background:var(--bg);container-type:size}
+@media(min-width:520px) and (min-height:680px){
+  #app{height:min(900px,100dvh - 40px);border-radius:30px;box-shadow:0 18px 55px #233f6a24,0 0 0 6px #ffffff}
+}
+#main{overflow-y:auto;scrollbar-width:none;flex:1;min-height:0;overscroll-behavior:contain;overflow-wrap:anywhere}
+#main::-webkit-scrollbar{display:none}
+#main.white{background:white}
+#head,#foot{flex:none;z-index:2;background:white}
+#head:empty,#foot:empty{display:none}
+#head{padding-top:var(--top)}
+#foot{padding-bottom:var(--safe)}
+.topbar{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;text-align:center;height:52px;border-bottom:1px solid var(--line);padding:0 3px}
+.topbar button,.back{display:grid;place-items:center;height:100%}
+.topbar button:last-child{color:#677386}
+.flex,.between,.row,.inline{display:flex;align-items:center}
+.between,.row{justify-content:space-between;gap:10px}
+.inline{display:inline-flex;gap:4px;justify-content:center}
+.grow{flex:1;min-width:0}
+.gap{gap:10px}
+.block{display:block;width:100%;text-align:left}
+.blue{color:var(--blue)}
+.muted,.hint{color:var(--gray)}
+.hint{font-size:13px;line-height:1.7}
+.center{text-align:center}
+.arrow{color:#91969e}
+.nav{border-top:1px solid #ececec;display:flex;height:clamp(60px,8cqh,70px);color:#898989}
+.nav button{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;flex:1;font-size:12px;line-height:1.35}
+.nav button svg{width:26px;height:26px;color:#d4dae6}
+.nav button[aria-current],.nav button[aria-current] svg{color:#407fff}
+.badge{display:inline-block;padding:0 5px;min-width:17px;height:17px;line-height:17px;border-radius:20px;color:white;background:#f45c57;font-size:11px;text-align:center}
+.nav .badge{position:absolute;top:5px;left:calc(50% + 6px)}
+
+/* 首页 */
+.home{min-height:100%;background:#3d7efa;color:#333;display:flex;flex-direction:column;padding-top:var(--top)}
+.search-band{padding:clamp(12px,1.9cqh,18px) 3.2cqw clamp(16px,2.3cqh,21px)}
+.search-open{background:white;color:#676767;border-radius:30px;height:clamp(44px,5.3cqh,48px);font-size:clamp(15px,4cqw,17px);width:100%;gap:8px;letter-spacing:.2px}
+.search-open svg{color:#838383}
+.home-sheet{flex:1;display:flex;flex-direction:column;border-radius:16px 16px 0 0;background:white;padding:clamp(16px,2.3cqh,22px) 2.5cqw 9px}
+.promos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(11px,1.55cqh,15px) 5.4cqw;padding:0 2.5cqw}
+.follow{--a:#419ffc;--b:#40b6fc;--shade:#086fc2;--ink:#3d9eef;--tint:#bddefe}
+.rx{--a:#4acf92;--b:#5bdc99;--shade:#14985a;--ink:#6dd79e;--tint:#cbf7df}
+.ask{--a:#f9bf55;--b:#eeac3c;--shade:#c67b0c;--ink:#efaf49;--tint:#ffebc8}
+.lab{--a:#43dce9;--b:#14b9d4;--shade:#0793b0;--ink:#10b6ca;--tint:#c3f3ff}
+.promo{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:5px;position:relative;isolation:isolate;overflow:hidden;
+  color:white;background:linear-gradient(122deg,var(--a),var(--b));border-radius:10px;padding:0 0 0 3.55cqw;text-align:left;min-height:82px;height:clamp(82px,11.2cqh,25cqw);white-space:nowrap}
+.promo::before,.promo::after{content:"";position:absolute;bottom:0;left:0;width:100%;height:41%;background:#ffffff17;clip-path:polygon(29% 100%,100% 0,100% 100%);z-index:-1}
+.promo::after{background:#ffffff0c;clip-path:polygon(0 28%,68% 100%,0 100%)}
+.promo strong{font-size:clamp(16px,4.85cqw,21px);letter-spacing:.1px;line-height:1.45;text-shadow:0 1px 2px #00000006}
+.promo span{font-size:clamp(12px,3.52cqw,15px);font-weight:400;line-height:1.6}
+.art{width:12.8cqw;height:13.5cqw;position:absolute;right:1.25cqw;top:50%;transform:translateY(-48%);filter:drop-shadow(0 3px 3px color-mix(in srgb,var(--shade) 48%,transparent));z-index:-1}
+.rx .art{width:10.6cqw;right:1.45cqw;top:64%}
+.rx strong{font-size:clamp(15px,4.58cqw,20px)}
+.home-title{display:flex;justify-content:space-between;align-items:center;height:clamp(51px,6.9cqh,62px);padding:0 1.1cqw 0 .7cqw}
+.home-title h2{font-size:clamp(17px,4.65cqw,20px);color:#303030;position:relative;z-index:0;letter-spacing:.15px}
+.home-title h2::after{content:"";position:absolute;bottom:0;left:6%;width:94%;height:40%;background:linear-gradient(90deg,#bbd3ff,transparent);border-radius:10px;z-index:-1}
+.home-title button{font-size:clamp(13px,3.62cqw,15px);color:#838383;gap:3px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:8px 5px}
+.specialties{flex:1 0 152px}
+.services{flex:1.06 0 157px;gap:3px}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:72px;font-size:clamp(13px,3.6cqw,16px);line-height:1.45;border-radius:6px;background:#f8f8f8}
+.services .tile{background:white;gap:9px}
+.tile svg{width:clamp(30px,8.7cqw,39px);height:clamp(30px,8.7cqw,39px)}
+.services svg{width:clamp(32px,9cqw,40px);height:clamp(32px,9cqw,40px)}
+@media(max-width:359px){.promo{padding-left:2.8cqw}.promo span{font-size:11px}.promo strong{font-size:15px}.rx strong{font-size:14px}.ask .art,.lab .art{width:11cqw}}
+
+/* 就医消息 */
+.messages{background:white;color:#333;min-height:100%;padding-top:var(--top)}
+.message-title{padding:0 2.6cqw;background:#f8f8f8;min-height:46px}
+.message-title h1{font-size:16px;font-weight:400;color:#161616}
+.message-title button{font-size:14px;color:#888}
+.message{width:93%;margin:auto;padding:15px 0 18px;color:#343434}
+.message+.message{border-top:1px solid #e6e6e6}
+.message h2,.notice h2{font-size:16px;line-height:1.45}
+.message time,.notice time{font-size:13px;color:#999;font-weight:400;white-space:nowrap;margin-left:auto}
+.message p{margin-top:9px;color:#888;font-size:14px}
+.unread{background:#f35c53;width:7px;height:7px;border-radius:50%;margin-right:6px;display:inline-block;vertical-align:3px}
+#head.read-head{background:#f3f3f3;color:#838383}
+.read-tools{height:46px;font-size:14px;gap:10px}
+.read-tools .back{margin-right:-9px}
+.read-tools i{height:16px;border-left:1px solid #909090}
+.notices{background:#f2f2f2;min-height:100%;border-top:8px solid white;padding:10px 0 calc(18px + var(--safe));color:#353535}
+.notice{padding:17px 4.2cqw 4px;background:white;margin-bottom:10px;position:relative}
+.highlight{box-shadow:inset 0 0 14px #ffbe785e}
+.notice .flex{gap:6px;margin-bottom:14px}
+.read-label{border-radius:13px;background:#e6e6e6;color:white;font-size:11px;display:inline-block;line-height:18px;padding:0 7px}
+.read-label.new{background:#4d94ff}
+.notice p,.notice dt{color:#999}
+.notice p{font-size:14px;margin-bottom:4px}
+.notice dl,.info{display:grid;grid-template-columns:5.4em 1fr;line-height:1.66;row-gap:1px;font-size:14px}
+.see{width:100%;border-top:1px solid #e6e6e6;margin-top:12px;min-height:48px;font-size:15px}
+.see svg{color:#838383}
+
+/* 挂号及服务页 */
+.pad{padding:12px 12px calc(20px + var(--safe))}
+.pad>.card+.card,.card+.section{margin-top:12px}
+.card{background:white;border-radius:13px;padding:16px}
+.card h2:not(:last-child),.section{margin-bottom:13px}
+.card .row h2,.card .between h2{margin:0}
+.section{font-size:16px;padding-left:3px}
+.row{min-height:54px;width:100%;text-align:left;font-size:15px;padding:4px 0}
+.row+.row,.line{border-top:1px solid var(--line)}
+.row small{display:block;line-height:1.6;color:var(--gray);margin-top:3px}
+.row>svg:last-child{color:#acb3bc}
+.list{padding-top:1px;padding-bottom:1px}
+.flat{border-radius:0}
+.btn{border-radius:23px;background:var(--blue);color:#fff;font-size:16px;padding:0 22px;font-weight:500;text-align:center;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px}
+.btn:disabled{background:#afcdff}
+.btn.soft,.tag{color:#3178ec;background:#edf5ff}
+.btn.outline{color:#596270;background:white;border:1px solid #dce1ea}
+.btn.danger{color:#df5a51;background:#fff1f0}
+.btn.wide{width:100%}
+.dock{padding:10px 16px;border-top:1px solid #eef0f4;display:flex;gap:12px;align-items:center}
+.dock .btn{min-width:44%}
+.tag{border-radius:5px;font-size:12px;padding:3px 8px;display:inline-block;line-height:1.6;white-space:nowrap}
+.tag.green{color:#059874;background:#e8f9f4}
+.tag.gray{color:#848b97;background:#f3f5f8}
+.price{color:#f17b3c;font-size:19px;font-weight:600}
+.price small{font-size:14px;margin-right:1px}
+.info{row-gap:12px}
+.info dt{color:#828994}
+.info dd{text-align:right}
+.info+.line,.spaced{margin-top:15px;padding-top:12px}
+.btn.spaced{padding-top:0}
+.intro{background:linear-gradient(115deg,#3e82fc,#56acfa);padding:22px 18px;color:#fff;display:flex;align-items:center;gap:14px;border-radius:14px;margin-bottom:12px}
+.intro svg{width:58px;height:58px}
+.intro h2{font-size:20px}
+.intro p{margin-top:3px;font-size:14px;color:#ffffffec}
+.empty{text-align:center;padding:60px 12px;color:var(--gray);font-size:14px}
+.empty svg{margin:0 auto 10px;color:#bbcde9}
+.empty button{display:flex;margin:22px auto}
+.search-line{height:56px;padding:0 6px 0 0;display:flex;align-items:center;gap:2px}
+.search-line button:first-child{display:grid;place-items:center}
+.search-line label{background:#f4f6fa;border-radius:50px;height:44px;display:flex;align-items:center;padding:0 13px;gap:7px;color:#8992a2;min-width:0;flex:1}
+.search-line input{background:none;outline:none;border:0;padding:0;flex:1;height:100%;color:var(--dark)}
+.search-line input::placeholder{font-size:14px;color:#8a93a0}
+.search-line .blue{min-width:50px}
+.search-strip{background:white;padding:12px}
+.search-strip .search-open{background:#f5f7fa;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:5px 9px}
+.chips button span{display:block;padding:7px 14px;background:#f5f7fb;border-radius:40px;font-size:14px}
+.doctor{display:flex;align-items:center;gap:13px}
+.doctor svg{height:64px;width:64px}
+.doc-name{display:flex;gap:8px;align-items:baseline;font-size:14px}
+.doc-name strong{font-size:19px}
+.doctor p{font-size:14px;margin-top:4px;color:#637083}
+.expert{color:#646e7c;font-size:14px;line-height:1.75;margin-top:12px}
+.doc-end{margin-top:13px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;gap:7px}
+.doc-end .fake-btn{color:white;background:var(--blue);border-radius:30px;padding:7px 19px;font-size:14px;margin-left:auto}
+.doc-end .fake-btn.gray{background:#bdc5d2}
+.doctor-card{background:linear-gradient(120deg,#fff,#f5faff);border:1px solid #fff}
+.book-pad{background:linear-gradient(#ddecff,transparent 200px);padding-bottom:12px}
+.schedule{padding:14px 12px}
+.schedule h2{padding-left:2px}
+.schedule .between{margin:0 2px 12px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(44px,1fr));gap:3px}
+.day{border-radius:9px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;min-height:80px;font-size:12px;background:#f7f9fc;color:#727d8b}
+.day b{font-size:18px;color:var(--dark);font-variant-numeric:tabular-nums}
+.day span{font-size:11px;color:var(--mint)}
+.day[aria-pressed=true]{background:linear-gradient(150deg,#599aff,#3278fa);box-shadow:0 3px 7px #307aff25}
+.day[aria-pressed=true],.day[aria-pressed=true] *{color:white}
+.day:disabled,.day:disabled *{color:#b3bbc5}
+.period{font-size:14px;gap:6px;font-weight:500;margin-bottom:9px}
+.period svg{color:#ffa944}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:9px 8px}
+.slots+.period{margin-top:17px}
+.slot{min-height:57px;border:1px solid #e1e7f0;font-size:14px;line-height:1.7;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:8px;position:relative;overflow:hidden}
+.slot small{color:var(--mint);font-size:12px}
+.slot:disabled{background:#f5f6f8;border-color:#f5f6f8;color:#b1b7c0}
+.slot:disabled small{color:inherit}
+.slot[aria-pressed=true]{border-color:var(--blue);background:#eff6ff}
+.slot[aria-pressed=true],.slot[aria-pressed=true] small{color:var(--blue)}
+.slot[aria-pressed=true]:after{content:"";width:20px;height:18px;position:absolute;bottom:0;right:0;background:var(--blue);clip-path:polygon(0 100%,100% 0,100% 100%)}
+.slot svg{position:absolute;bottom:0;right:0;z-index:1;color:white}
+@container (max-height:840px){
+ .book-pad .card{padding-block:12px}
+ .day{min-height:74px}
+ .slot{min-height:54px}
+ .slots+.period{margin-top:14px}
+}
+@container(max-width:369px){.days{gap:0}.schedule{padding-inline:6px}.book-pad{padding-inline:5px}.day{border-radius:7px}.slot{font-size:13px}}
+.patient{gap:10px;text-align:left;padding:10px 12px;width:100%;border:1px solid #e2e7ef;border-radius:10px;min-height:59px}
+.patient[aria-pressed=true]{background:#f1f7ff;border-color:#5297ff}
+.patient+.patient{margin-top:10px}
+.radio{width:18px;height:18px;border-radius:50%;border:1px solid #c8cfd9}
+.check{display:grid;place-items:center;border-radius:50%;background:var(--blue);color:white;width:19px;height:19px}
+.face{width:39px;height:39px;display:grid;place-items:center;border-radius:50%;background:#eaf3ff;color:var(--blue)}
+.face svg{width:22px;height:22px}
+.field{display:block;font-size:14px;font-weight:500;margin-bottom:18px}
+.field input,.field select,.field textarea{display:block;margin-top:8px;width:100%;min-height:48px;background:#f8f9fc;border:1px solid #e6eaf0;border-radius:9px;padding:10px;font-weight:400}
+.success{text-align:center;padding:12px 0 20px}
+.success svg{margin:0 auto 10px;background:#18c188;color:white;border-radius:50%;padding:12px;box-shadow:0 0 0 7px #e3f8f0}
+.success h1{font-size:22px}
+.success p{font-size:14px;color:var(--gray);margin-top:6px}
+.ticket{text-align:center;border-bottom:1px dashed #d9e0eb;padding-bottom:14px;margin-bottom:15px}
+.ticket b{font-size:30px;color:var(--blue);margin-left:9px}
+.record h3{margin:14px 0 4px}
+.record p{margin-top:6px;font-size:14px;color:#6d7785}
+/* 我的预约单 */
+#head.appointment-head{background:#4388fb;color:white}
+.appointment-head .topbar{border:0;height:48px}
+.appointment{min-height:100%;padding:0 2.8cqw 84px;color:#292b30;background:linear-gradient(#4388fb 0 39cqw,#f8f8f8 39cqw)}
+.appointment h2{color:white;font-size:clamp(23px,6.4cqw,28px);padding:12px 2cqw 24px;line-height:1.45}
+.appointment-card{background:white;border-radius:11px;padding:12px 4cqw 11px;box-shadow:0 4px 16px #385e8a0c,0 1px 9px #d9e7f655;font-size:clamp(14px,3.85cqw,16px)}
+.appointment-card h3{font-size:clamp(17px,4.9cqw,21px);text-align:center;margin-bottom:10px;font-variant-numeric:tabular-nums}
+.visit-info,.card-number{display:grid;grid-template-columns:5.65em minmax(0,1fr);align-items:center;text-align:left}
+.visit-info{grid-auto-rows:minmax(37px,auto)}
+.visit-info dt,.card-number>span{color:#9298a4;width:4.5em;text-align-last:justify}
+.visit-info.patient-info{border-top:1px solid #e7e8eb;padding-top:7px;margin-top:6px}
+.patient-info dd{display:flex;gap:10px}
+.patient-info span{flex:none}
+.directions{color:#4388fb;margin-left:-7px;width:calc(100% + 7px);padding:5px 7px;gap:6px;position:relative;isolation:isolate}
+.directions::before{content:"";position:absolute;inset:4px 0;background:#f6f8fa;border-radius:5px;z-index:-1}
+.directions strong{text-align:left;color:#292b30;font-size:.95em;line-height:1.4}
+.directions strong span{display:inline-block}
+.directions .inline{white-space:nowrap;font-size:.9em}
+.card-number{width:100%;font-variant-numeric:tabular-nums;letter-spacing:.4px}
+.card-number svg{grid-column:3;color:#a0a3aa}
+.visit-ticket{margin-top:14px;padding:10px 0 10px 4cqw;border-radius:10px;background:linear-gradient(110deg,#e3f1ff,#e9ecff);color:#293d62;gap:11px}
+.visit-ticket svg{width:46px;height:46px}
+.visit-ticket small{display:block;color:#59709b}
+.visit-ticket .queue{width:29%;border-left:1px dashed #b5c6e1;text-align:center;line-height:1.4}
+.queue strong{color:#306edf;font-size:19px}
+.appointment-foot{display:flex;justify-content:flex-end;position:relative;padding:9px 12px;border-top:1px solid #e1e1e1;box-shadow:0 -2px 7px #2221}
+.appointment-action{font-size:16px;color:#292b30;min-width:106px;border:1px solid #acafb5;border-radius:24px;padding:0 19px}
+.floating-home{position:absolute;left:14px;bottom:calc(100% + 15px);border-radius:50%;width:54px;height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.3;font-size:13px;color:#387df0;background:white;box-shadow:0 3px 18px #386b962b}
+@container (max-height:720px){
+ .appointment h2{padding-block:6px 15px}
+ .appointment-card{padding-block:10px 6px}
+ .visit-info{grid-auto-rows:minmax(32px,auto)}
+ .visit-ticket{margin-top:10px;padding-block:8px}
+}
+@container (max-height:645px){
+ .appointment{padding-bottom:16px}
+ .floating-home{position:static;box-shadow:none;width:44px;height:44px;margin-right:auto}
+}
+.actions{display:flex;align-items:center;gap:9px;justify-content:flex-end;margin-top:15px}
+.actions .btn{padding:0 17px;font-size:14px;min-height:44px}
+.text{line-height:1.9;font-size:15px;color:#4b5360}
+.text h2,.text h3{color:var(--dark)}
+.text p+p,.text p+h3{margin-top:14px}
+.text h3+p{margin-top:5px}
+.text ol{padding-left:22px}
+.text li+li{margin-top:11px}
+.fee-row{display:grid;grid-template-columns:1fr auto;gap:16px;padding:13px 0;align-items:center;font-size:14px}
+.fee-row+.fee-row{border-top:1px solid var(--line)}
+.fee-row strong{font-size:15px;display:block}
+.fee-row span{font-size:13px;color:var(--gray)}
+.switch{width:44px;border-radius:24px;background:#dfe4eb;padding:3px}
+.switch:before{display:block;content:"";width:21px;height:21px;background:white;border-radius:50%;box-shadow:0 1px 4px #35457022}
+[aria-checked=true] .switch{background:var(--blue)}
+[aria-checked=true] .switch:before{margin-left:auto}
+.stars{display:flex;gap:5px;align-items:center;color:#ffc047}
+.stars button{display:grid;place-items:center;width:48px;height:50px}
+.profile{background:linear-gradient(#ddebff,transparent 230px);padding-top:calc(18px + var(--top))}
+.profile .intro{background:none;color:var(--dark);padding:13px 6px}
+.profile .intro p{color:#7486a1}
+.profile .intro .face{width:62px;height:62px;background:white}
+.profile .intro svg{width:39px;height:39px;color:#5a98ff}
+.tabs{display:flex;padding:4px;background:#fff;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;font-size:15px;position:relative}
+.tabs button[aria-pressed=true]{font-weight:600;color:var(--blue)}
+.tabs button[aria-pressed=true]::after{content:"";position:absolute;bottom:0;left:calc(50% - 11px);background:var(--blue);height:3px;width:22px;border-radius:4px}
+.article-row{padding:16px 0;gap:16px}
+.article-row h2{font-size:16px;line-height:1.6;margin:0 0 9px!important}
+.thumb{display:grid;place-items:center;width:81px;height:68px;border-radius:9px;background:linear-gradient(120deg,#e8f4ff,#d3e9ff);color:#4f97f0}
+.thumb.green{background:linear-gradient(120deg,#e6fbf5,#c8f4ec);color:#22b69c}
+.article h1{font-size:21px;line-height:1.55}
+.article .hint{margin:12px 0 18px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+#toast{max-width:85%;width:max-content;position:absolute;bottom:calc(100px + var(--safe));left:50%;transform:translateX(-50%);background:#182435e6;color:white;font-size:14px;border-radius:10px;padding:10px 16px;text-align:center;z-index:6;pointer-events:none}
+#toast:empty{display:none}
+dialog{border:0;border-radius:17px;width:min(320px,85vw);padding:23px 18px;color:var(--dark);text-align:center}
+dialog::backdrop{background:#18233955}
+dialog p{margin:10px 0 21px;color:#697482;font-size:14px;overflow-wrap:anywhere}
+dialog .btn{flex:1;font-size:15px;padding:0 6px}
+</style>
+</head>
+<body>
+<div id="app">
+ <header id="head"></header>
+ <main id="main"></main>
+ <footer id="foot"></footer>
+ <div role="status" aria-live="polite" id="toast"></div>
+</div>
+<dialog id="popup" aria-labelledby="popup-title">
+ <h2 id="popup-title"></h2><p></p>
+ <form method="dialog" class="flex gap">
+   <button class="btn outline" value="close">返回</button>
+   <button class="btn" value="ok"></button>
+ </form>
+</dialog>
+<script>
+'use strict';
+const $ = selector => document.querySelector(selector);
+const head=$('#head'), main=$('#main'), foot=$('#foot'), popup=$('#popup');
+const hospital='上海市奉贤区中心医院';
+const esc = s => String(s??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const join = (list,render) => list.map(render).join('');
+const svg = (body,size=24,box=24,cls='') => `<svg class="${cls}" aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 ${box} ${box}" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
+
+// 共用线条图标和底部导航
+const outlines={
+  search:'M20.5 20.5 16 16 M18.3 10.8a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Z',
+  right:'m8.5 4.5 7.5 7.5-7.5 7.5', back:'m15 4-8 8 8 8', check:'m4 12 5.5 5.5L20 7',
+  home:'M3 10.5 12 3l9 7.5M5 9v11h14V9m-10 5h6m-3-3v6',plus:'M4 12h16M12 4v16',
+  house:'M2 11 12 1l10 10M5 10v10q0 1 1 1h3v-5q0-2 2-2h2q2 0 2 2v5h3q1 0 1-1V10',
+  day:'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0Z',
+  sunset:'M6 15a6 6 0 1 1 12 0M2 15h20M5 19h14M12 3v2M4 7l1.3 1.3M20 7l-1.3 1.3',
+  person:'M16 7.5a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2Z',
+  calendar:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2Zm-2 5h18M8 3v4m8-4v4m-8 8 3 3 5-5',
+  file:'M14 2H6q-2 0-2 2v16q0 2 2 2h12q2 0 2-2V8l-6-6ZM14 2v6h6M8 12h8m-8 4h5',
+  gear:'M9.5 3 10 1.8h4L14.8 4l2.4 1.4 2.3-.3 2 3.5-1.6 2.1v2.6l1.6 2.1-2 3.5-2.5-.3-2.1 1.3L14 22h-4l-.9-2.1L7 18.6l-2.5.3-2-3.5 1.6-2.1v-2.6L2.5 8.6l2-3.5 2.5.3L9.2 4Z M15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0Z',
+  chat:'M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2v4l-6-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM8 9h8m-8 4h5',
+  heart:'M12 21C5 16 2 12 2 8a5 5 0 0 1 10-1A5 5 0 0 1 22 8c0 4-3 8-10 13ZM4 12h4l2-3 4 6 2-3h4',
+  star:'m12 2 3 6.2 6.8 1-4.9 4.9 1.2 6.9-6.1-3.3L5.9 21l1.2-6.9-4.9-4.9 6.8-1Z',
+  bell:'M4 17h16l-1.5-3V9a6.5 6.5 0 0 0-13 0v5ZM10 20a2 2 0 0 0 4 0',
+  pin:'M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0'
+};
+const icon=(key,size=20,solid=false)=>svg(`<path d="${outlines[key]}" fill="${solid?'currentColor':'none'}" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="${key==='check'?2.3:1.7}"/>`,size);
+const tabIcons={
+ home:'<path d="M3 14Q0 13 2 10L10 2Q12 0 14 2L22 10Q24 13 21 14V20Q21 22 18 22H6Q3 22 3 20Z"/><path d="M9 14h6m-3-3v6" stroke="white" stroke-width="2" stroke-linecap="round"/>',
+ messages:'<path d="M5 2H19Q22 2 22 5V20Q22 23 19.5 22L15 19H5Q2 19 2 16V5Q2 2 5 2"/><path d="M7 8v5m4-5v5m-4-2.5h4m5 0V13" stroke="white" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="7.8" r="1" fill="white"/>',
+ news:'<path d="M6 1.5H16L21 6.5V19Q21 22 18 22H6Q3 22 3 19V4.5Q3 1.5 6 1.5"/><path d="M8 14.5h8" stroke="white" stroke-width="2" stroke-linecap="round"/>',
+ me:'<circle cx="12" cy="10" r="9.5"/><rect x="5" y="21" width="14" height="1.9" rx=".95"/><path d="M9 11a3 3 0 0 0 6 0" fill="none" stroke="white" stroke-width="1.7" stroke-linecap="round"/>'
+};
+let seq=0;
+const gradient=(id,a,b)=>`<linearGradient id="${id}" x2=".22" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+function promoArt(key){
+ const id='art'+seq++;
+ const pieces={
+ follow:`<rect x="11" y="6" width="42" height="53" rx="6" fill="#eaf6ff" opacity=".8"/><rect x="14" y="9" width="36" height="46" rx="5" stroke="#fff" stroke-opacity=".65"/><rect x="20" y="4" width="24" height="7" rx="3.5" stroke="#bbdffc"/><circle cx="32" cy="4" r="2.6" fill="#edf7ff"/><text x="32" y="39" text-anchor="middle" font-size="23" font-weight="bold" fill="var(--ink)">复</text><rect x="24" y="44" width="16" height="3" rx="1.5" fill="var(--ink)" opacity=".5"/>`,
+ rx:`<rect x="7" y="16" width="49" height="36" rx="5" opacity=".7"/><rect x="9" y="16" width="38" height="27" rx="4" transform="rotate(-30 18 27)"/><path d="M6 20h52v30q0 5-5 5H11q-5 0-5-5z" stroke="#dbffed"/><path d="M58 29H43a6.5 6.5 0 0 0 0 13H58" fill="var(--ink)" opacity=".72"/><circle cx="43" cy="35.5" r="3" fill="white"/>`,
+ ask:`<rect x="11" y="9" width="48" height="37" rx="5" opacity=".62"/><path d="M12 13H46Q54 13 54 21V44Q54 51 47 51H25L15 57Q13 58 13 55V51H12Q5 51 5 44V20Q5 13 12 13Z"/><g fill="var(--ink)"><circle cx="18" cy="32" r="3.3"/><circle cx="29.5" cy="32" r="3.3"/><circle cx="41" cy="32" r="3.3"/></g>`,
+ lab:`<rect x="8" y="10" width="50" height="8" rx="4"/><path d="M13 14h39v40q0 5-6 5H13Z" stroke="#b6f4fa"/><path d="M2 53H40Q40 59 46 59H9Q2 59 2 53" fill="#93ebf6"/><g fill="var(--ink)"><rect x="26" y="21" width="13" height="13" rx="2" transform="rotate(45 32.5 27.5)"/><rect x="24" y="40" width="17" height="2.5" rx="1.25"/><rect x="24" y="45" width="17" height="2.5" rx="1.25"/></g><path d="M29 27.5h7m-3.5-3.5v7" stroke="white" stroke-width="2" stroke-linecap="round"/>`
+ };
+ return svg(gradient(id,'white','var(--tint)')+`<g fill="url(#${id})">${pieces[key]}</g>`,50,64,'art');
+}
+const emblems={
+ endo:'<path d="M21 26C10 13 10 44 20 42Q25 41 28 38Q32 35 36 39C53 52 56 12 44 23Q33 35 21 26"/><path d="M18 29q0 7 5 8" fill="none" stroke="var(--tone)" stroke-width="2.2" stroke-linecap="round"/><path opacity=".6" d="M26 17q-4-5 2-5h8q6 0 2 5l-3 6h-6zM28 44q4-6 8 0v6h-8z"/><path d="M30 16h4m-4 4h4m-4 25h4m-4 3h4" stroke="var(--tone)" stroke-width="1.7"/>',
+ neuro:'<path d="M32 18v15l-13 11m13-11 14 6M22 28l10 5 10-7M32 33l4 13" stroke="white" stroke-width="2"/><circle cx="32" cy="18" r="6"/><circle cx="32" cy="33" r="6"/><circle cx="46" cy="39" r="6"/><circle cx="19" cy="44" r="6"/><g opacity=".55"><circle cx="22" cy="28" r="3.5"/><circle cx="42" cy="26" r="4"/><circle cx="36" cy="46" r="3.5"/></g>',
+ gastro:'<path d="M31 13C24 13 29 24 32 30S31 38 27 35C14 28 12 50 17 51C23 53 17 40 24 41C28 42 28 50 37 50C54 50 54 10 39 15C35 17 36 22 34 16Q34 13 31 13Z"/><path d="M45 32q0 8-4 11" fill="none" stroke="var(--tone)" stroke-width="2" stroke-linecap="round"/>',
+ elder:'<path d="M37 25Q50 30 50 50H29V38Q25 47 21 41L24 37Z"/><circle cx="27" cy="23" r="7"/><path d="M16 18Q18 11 31 15Q36 16 36 22L38 24 15 19Z"/><path d="M20 50V41a3 3 0 0 1 6 0" stroke="white" stroke-width="3" fill="none"/>',
+ blood:'<g transform="rotate(-26 32 32)"><ellipse cx="31" cy="23" rx="15" ry="11"/><ellipse cx="22" cy="39" rx="9.5" ry="7"/><ellipse cx="41" cy="47" rx="9" ry="6" opacity=".55"/><path fill="none" d="M34 21c6 5-6 7-6 2M25 38c3 3-6 4-6 1" stroke="var(--tone)" stroke-linecap="round" stroke-width="2.5"/></g>',
+ general:'<g opacity=".6"><circle cx="32" cy="19" r="7"/><path d="M19 34a13 10 0 0 1 26 0Z"/></g><path d="M15 32h34v3H46v12q0 3-3 3H21q-3 0-3-3V35h-3Z"/><path d="M28 41h8m-4-4v8" stroke="var(--tone)" stroke-width="3.3" stroke-linecap="round"/>',
+ derm:'<path d="M15 25q4-6 9 0t9 0 9 0 8 0v19H15z"/><path d="M15 32q4-6 9 0t9 0 9 0 8 0" stroke="var(--tone)" stroke-width="2.5" fill="none"/><circle cx="26" cy="16" r="3"/><circle cx="39" cy="13" r="2.2"/>',
+ surgery:'<path d="M15 48q-2-10 8-20l7-5 9 9-8 9q-6 6-16 7ZM32 21 43 10l9 9-11 11Z"/>',
+ kids:'<circle cx="32" cy="31" r="17"/><circle cx="15" cy="32" r="4"/><circle cx="49" cy="32" r="4"/><path d="M25 28v2m14-2v2m-13 6q6 7 12 0M32 15q-5 8 1 8" fill="none" stroke="var(--tone)" stroke-width="3" stroke-linecap="round"/>',
+ eye:'<path d="M10 32q22-28 44 0-22 28-44 0Z"/><circle cx="32" cy="32" r="9" fill="var(--tone)"/><circle cx="35" cy="29" r="3"/>',
+ cardio:'<path d="M32 50Q6 29 16 19T32 22Q40 9 49 19T32 50"/><path d="M15 31h10l4-6 5 14 4-8h12" fill="none" stroke="var(--tone)" stroke-width="2.7"/>',
+ ent:'<path d="M17 30C15 5 56 9 45 33C40 40 36 39 34 46Q28 55 21 44M25 29C23 16 44 20 36 30L30 35" fill="none" stroke="white" stroke-width="5" stroke-linecap="round"/>',
+ drugs:'<rect x="16" y="22" width="32" height="25" rx="5"/><rect x="24" y="18" width="16" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="3"/><path d="M28 34h8m-4-4v8" stroke="white" stroke-linecap="round" stroke-width="2.8"/>',
+ subjects:'<rect x="17" y="17" width="30" height="30" rx="6" transform="rotate(45 32 32)"/><path d="M26 32h12m-6-6v12" stroke="white" stroke-linecap="round" stroke-width="3.2"/>',
+ fees:'<rect x="15" y="22" width="34" height="25" rx="4"/><path d="m19 22 13-7 13 7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="32" cy="15" r="2.2"/><path d="M28 28l4 5 4-5m-4 5v9m-4-8h8m-8 4h8" stroke="white" stroke-linecap="round" stroke-width="2.2"/>',
+ license:'<path d="M21 21v-3q0-4 4-4h14q4 0 4 4v3zM21 24h22q0 8-4 10l8 5v10H17V39l8-5q-4-2-4-10Z"/><path d="M32 38v6" stroke="white" stroke-width="3"/>',
+ rules:'<path d="M22 14h13v8q0 4 4 4h8v18q0 6-6 6H22q-5 0-5-6V20q0-6 5-6ZM38 14l9 9h-7q-2 0-2-2Z"/><path d="M23 26h6m-3-3v6m-3 6h14m-14 6h8" stroke="white" stroke-linecap="round" stroke-width="2.3"/>',
+ steps:'<rect x="17" y="14" width="30" height="36" rx="5"/><path d="M29 24h10m-10 8h10m-10 8h10m-16 0h.1M23 32h.1M23 24h.1" stroke="white" stroke-width="3" stroke-linecap="round"/>'
+};
+const palette=[
+ ['#54b7fc','#2577f9','#e9f5ff','#cfe4ff'],['#19dd8b','#0dc280','#eafff6','#d5f9eb'],
+ ['#53e1ec','#1cbfd8','#ebfefe','#c4f3fc'],['#ffb14d','#ff9018','#fff9ef','#fff3d6']
+];
+function emblem(key,color,soft=false){
+ const [a,b,c,d]=palette[color], id='icon'+seq++;
+ return svg(gradient(id,a,b)+gradient(id+'p',c,d)+`<circle cx="32" cy="32" r="32" fill="url(#${id}${soft?'p':''})"/><g fill="${soft?'url(#'+id+')':'white'}" style="--tone:${a};color:${a}">${emblems[key]}</g>`,34,64);
+}
+function portrait(n=0){
+ const id='av'+seq++, long=n%2===0, colors=['#d9eaff','#c8f3ef','#ffe5cf','#d6e6ff'];
+ const hair=long?'<path d="M17 51Q13 54 11 48Q15 40 15 27C14 3 48 3 49 25Q48 41 53 49Q48 55 42 51Z" fill="#314662"/>':'<path d="M17 32C12 21 14 14 22 13Q33 3 43 14Q51 15 47 33Z" fill="#33455f"/>';
+ return svg(`<defs><clipPath id="${id}"><circle r="32" cx="32" cy="32"/></clipPath></defs>
+ <g clip-path="url(#${id})"><circle cx="32" cy="32" r="32" fill="${colors[n%4]}"/>${hair}
+ <path d="M8 65q1-16 18-18h12q16 2 18 18" fill="white"/><path d="M26 40h12v9l-6 7-6-7Z" fill="#f6bc98"/>
+ <path d="M19 28C13 25 15 35 19 35Q22 45 32 45Q42 45 45 35C49 35 51 25 45 28L44 21Q36 23 29 16Q26 21 20 24Z" fill="#ffdbbd"/>
+ <path d="M26 29v1m12-1v1" stroke="#534241" stroke-width="2.1" stroke-linecap="round"/><path d="M29 37q3 3 6 0" fill="none" stroke="#d87d6b" stroke-linecap="round" stroke-width="1.2"/>
+ <path d="M25 47l7 5 7-5-4 17h-6Z" fill="#60acfa"/><path d="M25 46 19 54l4 2-2 3 7 5h2zM39 46l6 8-4 2 2 3-7 5h-2z" fill="#d9e9ff"/>
+ <path d="M24 47q-7 1-7 10t7-1M40 47q5 1 5 9" fill="none" stroke="#667e9b" stroke-width="1.5"/><circle cx="45" cy="57" r="2.7" fill="#576d8b"/><circle cx="45" cy="57" r="1.5" fill="#bcd4e6"/></g>`,64,64);
+}
+
+// 科室、医生与演示数据
+const promos=[['follow','在线复诊','线上一对一'],['rx','互联网处方单','复诊处方缴费'],['ask','图文咨询','专家在线解答'],['lab','检验检查','检验检查缴费']];
+const services=[['drugs','可购药品',3],['subjects','诊疗科目',0],['fees','价格公示',1],['license','执业情况',3],['rules','预约规则',0],['steps','就诊流程',1]];
+const departments=[
+ ['endo','内分泌科',0,'三','林晓岚 周文远 陈以宁','糖尿病、甲状腺疾病及代谢综合征的诊治|甲状腺结节、甲亢及骨质疏松症|血糖管理、肥胖症与内分泌代谢疾病'],
+ ['neuro','神经内科',1,'三','许明川 白雨桐 郑维安','头痛、头晕、脑血管病及睡眠障碍|帕金森病、肢体麻木及周围神经病|偏头痛、癫痫及记忆障碍'],
+ ['gastro','消化内科',2,'二','唐静怡 方少华 孙语宁','慢性胃炎、胃食管反流及消化性溃疡|胃肠镜检查、胃肠息肉与炎症性肠病|腹痛、腹胀、腹泻及消化不良'],
+ ['elder','老年科',2,'二','白松林 沈清禾 朱航','老年慢性病的综合管理|老年高血压及老年综合评估|老年衰弱与认知障碍'],
+ ['blood','血液内科',0,'三','温舒雅 罗思源 江云','贫血、血小板减少及凝血功能障碍|白血病、淋巴瘤及骨髓疾病|缺铁性贫血及血液系统疾病'],
+ ['general','全科医疗科',1,'一','冯致远 叶含章 苏嘉平','常见病、多发病及慢性病管理|健康评估与家庭健康管理|感冒、发热与咳嗽'],
+ ['derm','皮肤科',0,'四','夏雨晴 蒋博文 杜欣','湿疹、荨麻疹、皮肤过敏及痤疮|银屑病、皮炎与真菌性皮肤病|痘痘、脱发及皮肤瘙痒'],
+ ['surgery','外科',1,'四','吴景然 梁心悦 戴新宇','普外科疾病、胆囊结石及疝|甲状腺、乳腺疾病与微创外科|腹壁疝、阑尾炎与术后随访'],
+ ['kids','儿科',2,'一','安小溪 程思齐 许小满','小儿咳嗽、哮喘与呼吸道疾病|儿童发热、腹泻及消化系统疾病|儿童生长发育与儿童保健'],
+ ['eye','眼科',1,'五','杨泽宇 乔一诺 宋海','青光眼、白内障及眼底疾病|近视、散光与儿童视力保健|干眼症、结膜炎及眼表疾病'],
+ ['cardio','心血管内科',0,'二','陆一心 魏清源 孟如意','冠心病、高血压及心律失常|心力衰竭、心肌病及血脂异常|心悸、胸闷及心血管慢病管理'],
+ ['ent','耳鼻咽喉科',2,'五','钱少峰 贺依凡 许安和','鼻炎、鼻窦炎及鼻息肉|耳鸣、耳聋及中耳炎|咽炎、扁桃体炎及声音嘶哑']
+].map(([id,name,color,floor,names,expert])=>({id,name,color,floor,names:names.split(' '),expert:expert.split('|')}));
+const doctors=departments.flatMap((dep,i)=>dep.names.map((name,j)=>({
+ id:dep.id+'-'+j,dep, name,avatar:(i+j)%4,rank:['主任医师','副主任医师','主治医师'][j],
+ skills:dep.expert[j],fee:[35,25,15][j],place:'门诊'+dep.floor+'楼'+dep.name+'诊区',index:i*3+j
+})));
+const docBy=id=>doctors.find(d=>d.id===id);
+const pad=n=>String(n).padStart(2,'0');
+const dateKey=d=>[d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-');
+function relativeDate(n=0){
+ const date=new Date();
+ date.setDate(date.getDate()+n);
+ return dateKey(date);
+}
+const asDate=date=>new Date(date+'T12:00:00');
+const shortDate=date=>Number(date.slice(5,7))+'月'+Number(date.slice(8))+'日';
+const week=date=>'周'+'日一二三四五六'[asDate(date).getDay()];
+const times=['08:00','08:30','09:00','09:30','10:00','10:30','14:00','14:30','15:00','15:30','16:00','16:30'];
+const timeRange=i=>times[i]+'-'+(times[i].endsWith('00')?times[i].slice(0,3)+'30':pad(Number(times[i].slice(0,2))+1)+':00');
+const dateTime=r=>r.date.slice(0,4)+'年'+shortDate(r.date)+' '+(r.range||timeRange(r.slot));
+const ended=(date,i)=>new Date(date+'T'+times[i]+':00')<=new Date();
+const uid=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7);
+const storageKey='example-hospital-v2';
+const sampleName='张珈源';
+const sampleCard=()=>'8'+Array.from({length:15},()=>Math.floor(Math.random()*10)).join('');
+function seed(){
+ const patient={id:'p1',name:sampleName,relation:'本人',cardNo:'8183184363197869'};
+ // 历史预约保留原始时段和费用，不占用当前排班中的半小时号源。
+ const demo={id:'demo',patientId:patient.id,name:patient.name,cardNo:patient.cardNo,doc:'derm-0',
+   date:'2026-12-09',range:'16:00~16:04',fee:18,no:136,completed:true,canceled:false};
+ return {
+  patients:[patient,{id:'p2',name:'李小红',relation:'家人',cardNo:'8998099077514094'}],defaultPatient:patient.id,
+  records:[demo],
+  messages:[{id:'review',type:'review',date:demo.date,record:demo.id,read:true},{id:'registered',type:'book',date:demo.date,record:demo.id,read:true}],
+  reviews:[],bills:{},questions:[],showBadge:true
+ };
+}
+const readState=()=>{try{return JSON.parse(localStorage.getItem(storageKey))}catch{return null}};
+let state=readState()||seed();
+function save(){
+ try{localStorage.setItem(storageKey,JSON.stringify(state))}
+ catch{toast('浏览器未允许存储，本次操作仅在当前页面有效')}
+}
+const findRecord=id=>state.records.find(r=>r.id===id);
+const findPatient=id=>state.patients.find(p=>p.id===id);
+const defaultPatient=()=>findPatient(state.defaultPatient)||state.patients[0];
+const isCompleted=r=>!r.canceled&&(r.completed||ended(r.date,r.slot));
+const status=r=>r.canceled?'已取消':isCompleted(r)?'就诊已结束':'待就诊';
+const unread=()=>state.messages.filter(m=>!m.read).length;
+const windowDays=()=>Array.from({length:7},(_,i)=>relativeDate(i));
+const capacities=[
+ [3,2,0,4,2,1,2,0,3,1,4,2],
+ [1,0,2,3,1,2,0,2,1,0,2,3],
+ [2,3,1,2,0,1,4,2,3,2,0,1]
+];
+function remaining(d,date,i){
+ if(!times[i]||ended(date,i))return 0;
+ const key=Number(date.replaceAll('-',''))+d.index*13;
+ const capacity=capacities[d.index%3][(key+i)%12];
+ return Math.max(0,capacity-state.records.filter(r=>!r.canceled&&r.doc===d.id&&r.date===date&&r.slot===i).length);
+}
+const dayTotal=(d,date)=>times.reduce((sum,_,i)=>sum+remaining(d,date,i),0);
+const total=d=>windowDays().reduce((sum,date)=>sum+dayTotal(d,date),0);
+
+// 路由和共用控件
+let page='',part='',params,route='',timer,chosenStars=0;
+const href=()=>location.hash.slice(1)||'/home';
+function go(target,replace=false){
+ if(target===href()){main.scrollTop=0;return}
+ $('#toast').textContent='';
+ if(replace)history.replaceState(history.state,'','#'+target);
+ else history.pushState({from:href()},'','#'+target);
+ render();
+}
+function changeParams(obj){
+ for(const [key,value] of Object.entries(obj)){
+   if(value==null||value==='')params.delete(key);
+   else params.set(key,value);
+ }
+ route=route.split('?')[0]+(params.size?'?'+params.toString():'');
+ history.replaceState(history.state,'','#'+route);
+}
+function back(fallback){
+ if(history.state?.from)history.back();
+ else go(fallback||'/home',true);
+}
+function toast(text){
+ clearTimeout(timer);
+ $('#toast').textContent=text;
+ timer=setTimeout(()=>$('#toast').textContent='',2100);
+}
+function askConfirm(title,message,btn,action,danger=false){
+ $('#popup-title').textContent=title;
+ $('dialog p').textContent=message;
+ $('dialog button[value="close"]').hidden=!action;
+ const ok=$('dialog button[value="ok"]');
+ ok.textContent=btn;
+ ok.className='btn'+(danger?' danger':'');
+ popup.returnValue='';
+ popup.onclose=()=>{if(popup.returnValue==='ok')action?.()};
+ popup.showModal();
+}
+const navLinks=[['home','首页'],['messages','消息'],['news','资讯'],['me','我的']];
+const goto=(path,content,cls='')=>`<button class="${cls}" data-go="${esc(path)}">${content}</button>`;
+const act=(key,content,cls='',value='',attrs='')=>`<button type="button" class="${cls}" data-action="${key}" data-value="${esc(value)}" ${attrs}>${content}</button>`;
+function navigation(active){
+ foot.innerHTML=`<nav aria-label="主导航" class="nav">${join(navLinks,([id,label])=>`<button data-go="/${id}" ${id===active?'aria-current="page"':''}>${svg('<g fill="currentColor">'+tabIcons[id]+'</g>',26)}${id==='messages'&&state.showBadge&&unread()?'<span class="badge">'+unread()+'</span>':''}${label}</button>`)}</nav>`;
+}
+const backBtn=fallback=>act('back',icon('back',22),'back',fallback,'aria-label="返回"');
+function title(text){document.title=text+' · '+hospital}
+function bar(text,fallback='/home'){
+ title(text);
+ head.innerHTML=`<div class="topbar">${backBtn(fallback)}<h1>${text}</h1><button aria-label="返回首页" data-go="/home">${icon('home',21)}</button></div>`;
+}
+const dock=content=>foot.innerHTML=`<div class="dock">${content}</div>`;
+const fee=value=>`<span class="price"><small>¥</small>${value}</span>`;
+const wrap=(content,cls='')=>`<div class="pad ${cls}">${content}</div>`;
+const card=(content,cls='')=>`<section class="card ${cls}">${content}</section>`;
+const row=(path,content,extra='')=>goto(path,`<div class="grow">${content}</div>${extra}${icon('right',16)}`,'row');
+const fields=(rows,cls='info')=>`<dl class="${cls}">${join(rows,([label,value])=>`<dt>${label}</dt><dd>${value}</dd>`)}</dl>`;
+const empty=(text,extra='')=>`<div class="empty">${icon('file',46)}${text}${extra}</div>`;
+function missing(){
+ bar('页面提示');
+ return empty('未找到对应内容',goto('/home','返回首页','btn soft'));
+}
+const openSearch=()=>goto('/search',icon('search',19)+'搜索医生、科室、疾病','search-open inline');
+const deptTile=d=>goto('/doctors/'+d.id,emblem(d.id,d.color)+d.name,'tile');
+function home(){
+ title('首页');
+ navigation('home');
+ return `<div class="home"><div class="search-band">${openSearch()}</div>
+ <div class="home-sheet">
+  <div class="promos">${join(promos,([key,name,sub])=>goto('/service/'+key,`<strong>${name}</strong><span>${sub}</span>${promoArt(key)}`,'promo '+key))}</div>
+  <div class="home-title"><h2>特色专科</h2>${goto('/departments','查看更多'+icon('right',17),'inline')}</div>
+  <div class="grid3 specialties">${join(departments.slice(0,6),deptTile)}</div>
+  <div class="home-title"><h2>门诊服务</h2></div>
+  <div class="grid3 services">${join(services,([key,name,color])=>goto('/service/'+key,emblem(key,color,true)+name,'tile'))}</div>
+ </div></div>`;
+}
+function allDepartments(){
+ bar('全部科室');
+ return `<div class="search-strip">${openSearch()}</div>`+wrap(card(`<h2>特色专科</h2><div class="grid3">${join(departments.slice(0,6),deptTile)}</div>`)+card(`<h2>其他科室</h2><div class="grid3">${join(departments.slice(6),deptTile)}</div>`));
+}
+function results(query){
+ const q=query.trim().toLowerCase();
+ if(!q)return card(`<h2>热门搜索</h2><div class="chips">${join(['皮肤科','儿科','内分泌科','糖尿病','头痛','眼科','湿疹','胃炎'],s=>act('keyword','<span>'+s+'</span>','',s))}</div>`)+card(row('/departments','全部科室'),'list');
+ const matches=doctors.filter(d=>[d.name,d.dep.name,d.skills,d.rank].some(s=>s.includes(q)));
+ const deps=departments.filter(d=>d.name.includes(q)||matches.some(doc=>doc.dep===d&&doc.skills.includes(q)));
+ if(!matches.length&&!deps.length)return empty('没有找到相关科室或医生，请换个关键词',goto('/departments','查看全部科室','btn soft'));
+ return (deps.length?card('<h2>相关科室</h2>'+join(deps,d=>row('/doctors/'+d.id,d.name))):'')+
+ (matches.length?card('<h2>相关医生</h2>'+join(matches,d=>row('/booking/'+d.id,`<strong>${d.name}</strong>　${d.rank} · ${d.dep.name}<small>${d.skills}</small>`))):'');
+}
+function searchPage(){
+ title('搜索');
+ const q=params.get('q')||'';
+ head.innerHTML=`<form class="search-line" id="search-form"><button type="button" aria-label="返回" data-action="back" data-value="/home">${icon('back',22)}</button><label>${icon('search',19)}<input id="query" type="search" placeholder="搜索医生、科室、疾病" aria-label="搜索医生、科室、疾病" maxlength="40" autocomplete="off" value="${esc(q)}"></label><button class="blue" type="submit">搜索</button></form>`;
+ if(!q)$('#query').focus();
+ return `<div id="results" class="pad">${results(q)}</div>`;
+}
+function updateSearch(q){
+ changeParams({q});
+ $('#results').innerHTML=results(q);
+ main.scrollTop=0;
+}
+const physician=d=>`<div class="doctor">${portrait(d.avatar)}<div class="grow"><div class="doc-name"><strong>${d.name}</strong>${d.rank}</div><p>${hospital} · ${d.dep.name}</p></div></div>`;
+function doctorsPage(){
+ const dep=departments.find(d=>d.id===part)||(!part&&departments[0]);
+ if(!dep)return missing();
+ bar(dep.name,'/departments');
+ const list=doctors.filter(d=>d.dep===dep);
+ return wrap(`<div class="between section"><h2>选择医生</h2><small class="muted">未来 7 天号源</small></div>`+join(list,d=>{
+   const count=total(d);
+   return goto('/booking/'+d.id,physician(d)+`<p class="expert">擅长：${d.skills}</p><div class="flex doc-end">挂号费 ${fee(d.fee)}<span class="tag ${count?'green':'gray'}">剩余 ${count} 号</span><span class="fake-btn ${count?'':'gray'}">${count?'预约':'查看排班'}</span></div>`,'card block');
+ }));
+}
+// 预约向导。号源按医生、日期和时段从有效记录实时计算。
+const bookingDoc=()=>docBy(part||doctors[0].id);
+const selectedSlot=()=>params.has('slot')?Number(params.get('slot')):-1;
+function booking(){
+ const d=bookingDoc();
+ if(!d)return missing();
+ bar('选择日期和时段','/doctors/'+d.dep.id);
+ const days=windowDays().map(date=>({date,count:dayTotal(d,date)}));
+ const date=days.find(x=>x.date===params.get('date'))?.date||days.find(x=>x.count)?.date||days[0].date;
+ const slot=selectedSlot(), valid=!!remaining(d,date,slot);
+ const dates=join(days,({date:key,count},i)=>act('day',
+    `${i===0?'今天':i===1?'明天':week(key)}<b>${key.slice(8)}</b><span>${count?'有号':ended(key,11)?'已过':'已满'}</span>`,
+    'day',key,`aria-label="${shortDate(key)} ${week(key)} ${count?'有号':'无号'}" aria-pressed="${key===date}" ${count?'':'disabled'}`));
+ const slots=join(['上午','下午'],(label,j)=>`<div class="flex period">${icon(j?'sunset':'day',18)}${label}</div><div class="slots">`+
+   join(times.slice(j*6,j*6+6),(_,k)=>{
+     const i=k+j*6, left=remaining(d,date,i), on=slot===i&&left>0;
+     return act('slot',`${timeRange(i)}<small>${left?'余 '+left+' 号':ended(date,i)?'已过':'已满'}</small>${on?icon('check',11):''}`,'slot',date+'|'+i,`aria-pressed="${on}" ${left?'':'disabled'}`);
+   })+'</div>');
+ dock(`<div class="grow"><small class="muted">挂号费　</small>${fee(d.fee)}</div>`+act('next','下一步','btn',date,valid?'':'disabled'));
+ return wrap(card(physician(d)+`<div class="expert">擅长：${d.skills}</div>`,'doctor-card')+
+   card(`<div class="between"><h2>选择日期</h2><small class="muted">${date.slice(0,4)}年${shortDate(date)}　${week(date)}</small></div><div class="days">${dates}</div>`,'schedule')+
+   card(`<div class="between"><h2>选择时段</h2><small class="muted">示例号源 · 灰色时段不可约</small></div>${slots}`,'schedule'),'book-pad');
+}
+function patientOption(p,selected){
+ return act('patient',`<span class="face">${icon('person')}</span><strong class="grow">${esc(p.name)}</strong><small class="muted">${esc(p.relation)}</small>${selected?'<span class="check">'+icon('check',15)+'</span>':'<span class="radio"></span>'}`,'flex patient',p.id,`aria-pressed="${selected}"`);
+}
+function selectedPatient(){
+ return findPatient(params.get('patient'))||defaultPatient();
+}
+function bookingInfo(d,r,patientName){
+ const rows=[['就诊医院',hospital],['就诊科室',d.dep.name],['就诊医生',d.name+'　'+d.rank],['就诊时间',dateTime(r)],['就诊地点',d.place],['挂号费',fee(r.fee??d.fee)]];
+ if(patientName)rows.unshift(['就诊人',esc(patientName)]);
+ return fields(rows);
+}
+function confirmPage(){
+ const d=bookingDoc(),p=selectedPatient();
+ if(!d)return missing();
+ // 直接打开 #/confirm 时预览首个可约时段。已有的预约选择不自动替换。
+ if(!part&&!params.has('date')&&!params.has('slot')){
+  const first=windowDays().find(key=>dayTotal(d,key)>0);
+  if(first)changeParams({date:first,slot:times.findIndex((_,i)=>remaining(d,first,i)>0)});
+ }
+ const date=params.get('date'),slot=selectedSlot();
+ bar('确认挂号','/booking/'+d.id);
+ if(!windowDays().includes(date)||!remaining(d,date,slot))return empty('请重新选择可预约的日期和时段',goto('/booking/'+d.id,'选择时段','btn'));
+ dock(`<div class="grow">挂号费　${fee(d.fee)}</div>`+act('submit-booking','确认提交','btn'));
+ return wrap(card(`<div class="between" style="margin:-6px 0 8px"><h2>选择就诊人</h2>${goto('/add-patient?booking=1',icon('plus',16)+'新增就诊人','blue inline')}</div>`+
+   join(state.patients,item=>patientOption(item,p.id===item.id)))+
+   card('<h2>挂号信息</h2>'+bookingInfo(d,{date,slot}))+
+   `<p class="hint" style="margin:12px 4px">请核对就诊人和就诊时间。此为模拟挂号，不会产生真实预约或扣费。</p>`);
+}
+function notifyRecord(r,type){
+ state.messages.unshift({id:uid(),type,date:relativeDate(),record:r.id,read:false});
+}
+function submitBooking(){
+ const d=bookingDoc(),p=selectedPatient(),date=params.get('date'),slot=selectedSlot();
+ if(!d||!windowDays().includes(date)||!remaining(d,date,slot)){
+   render();toast('该时段已不可预约，请重新选择');return;
+ }
+ const duplicate=state.records.find(r=>!r.canceled&&r.date===date&&r.slot===slot&&p.id===r.patientId);
+ if(duplicate){
+   askConfirm('就诊时间冲突',p.name+' 在此时段已有预约，请选择其他时段。','查看预约',()=>go('/record/'+duplicate.id));return;
+ }
+ const record={id:uid(),patientId:p.id,name:p.name,cardNo:p.cardNo,doc:d.id,date,slot,fee:d.fee,no:136+state.records.length,canceled:false};
+ state.records.unshift(record);
+ notifyRecord(record,'book');
+ save();
+ go('/success/'+record.id,true);
+}
+const reminder='请携带有效身份证件（医保病人请携带医保本和医保卡）至就诊地点就诊。';
+function successPage(){
+ const r=part?findRecord(part):state.records.find(item=>!item.canceled);
+ if(!r)return missing();
+ if(r.canceled)return appointmentPage(r);
+ const d=docBy(r.doc),st=status(r);
+ title('挂号成功');
+ head.innerHTML=`<div class="topbar"><span></span><h1>挂号结果</h1>${goto('/home','完成','blue')}</div>`;
+ dock(goto('/record/'+r.id,'查看挂号记录','btn soft grow')+goto('/messages','查看消息','btn grow'));
+ return wrap(`<div class="success">${icon('check',58)}<h1>挂号成功</h1><p>${st==='待就诊'?'您的挂号已成功，请按时就诊！':'本次就诊已结束，可在挂号记录中查看详情。'}</p></div>`+
+   card(`<div class="ticket">就诊号<b>${r.no}</b> 号　<span class="tag ${st==='待就诊'?'green':'gray'}">${st}</span></div>`+bookingInfo(d,r,r.name))+
+   card(`<h3>温馨提醒</h3><p class="expert">${reminder}</p><p class="hint" style="margin-top:8px">示例挂号记录，仅用于体验流程。</p>`));
+}
+function appointmentPage(r=part?findRecord(part):state.records[0]){
+ if(!r)return missing();
+ const d=docBy(r.doc),st=status(r);
+ title('我的预约单');
+ $('meta[name="theme-color"]').content='#4388fb';
+ head.className='appointment-head';
+ head.innerHTML=`<div class="topbar">${backBtn('/records')}<h1>我的预约单</h1></div>`;
+ const action=st==='待就诊'?act('cancel','取消预约','appointment-action',r.id):
+   r.canceled?goto('/booking/'+r.doc,'重新预约','appointment-action'):goto('/review/'+r.id,'查看评价','appointment-action');
+ foot.innerHTML=`<div class="appointment-foot">${goto('/home',icon('house',24)+'首页','floating-home')}${action}</div>`;
+ const arrow=svg('<circle cx="12" cy="12" r="11" fill="currentColor"/><path fill="white" d="m5 12 14-7-6 14-2-5Z"/>',16);
+ const address=r.canceled?d.place:`请至门诊${d.dep.floor}楼<span>${d.dep.name}诊区候诊</span>`;
+ const navigate=act('directions',`<strong id="visit-place">${address}</strong><span class="inline">${arrow}导航</span>`,
+   'between directions',d.id,'aria-label="导航" aria-describedby="visit-place"');
+ const details=fields([
+   ['就诊医院','<strong>'+hospital+'</strong>'],['就诊科室',d.dep.name],['门诊类型','普通门诊'],
+   ['就诊地点',navigate],['挂号费用',`<strong>${r.fee}元</strong>`]
+ ],'visit-info');
+ const patient=fields([['就诊人',`${esc(r.name)}<span>自费</span>`]],'visit-info patient-info');
+ const number=act('card-number',`<span>就诊卡号</span>${esc(r.cardNo)}${icon('right',17)}`,'card-number',r.id);
+ const ticket=`<section class="visit-ticket flex">${portrait(d.avatar)}
+   <div class="grow"><strong>${d.name}</strong><small>${d.dep.name}　${d.rank}</small></div>
+   <div class="queue"><small>就诊号</small><strong>${r.no}号</strong></div>
+ </section>`;
+ return `<div class="appointment"><h2>${st}</h2><section class="appointment-card">
+   <h3>${dateTime(r)}</h3>${details}${patient}${number}
+ </section>${ticket}</div>`;
+}
+function directions(id){
+ const {dep}=docBy(id);
+ const floor=dep.floor==='一'?'从门诊一楼大厅出发':'从门诊一楼大厅乘电梯至'+dep.floor+'楼';
+ askConfirm('院内导航',floor+'，沿楼层指引前往'+dep.name+'诊区。','知道了');
+}
+function showCardNumber(id){
+ const r=findRecord(id);
+ askConfirm('就诊卡号',r.name+'（自费）　'+r.cardNo,'知道了');
+}
+function cancelRecord(id){
+ const r=findRecord(id);
+ if(!r||status(r)!=='待就诊'){render(true);toast('本次预约已无法取消');return}
+ askConfirm('取消预约',`确认取消${r.name}在${shortDate(r.date)} ${times[r.slot]} 的${docBy(r.doc).dep.name}预约吗？`,'确认取消',()=>{
+   if(status(r)!=='待就诊'){render(true);toast('本次预约已无法取消');return}
+   r.canceled=true;
+   notifyRecord(r,'cancel');
+   save();
+   render(true);
+   toast('预约已取消，号源已释放');
+ },true);
+}
+function records(){
+ bar('我的挂号','/me');
+ return wrap(join(state.records,r=>{
+  const d=docBy(r.doc),st=status(r);
+  return card(goto('/record/'+r.id,`<div class="between"><span>${hospital}</span><span class="tag ${st==='待就诊'?'green':'gray'}">${st}</span></div><h3>${d.dep.name}　${d.name}　<small>${d.rank}</small></h3><p>${dateTime(r)}</p><p>就诊人　${esc(r.name)}　｜　${r.no} 号</p>`,'block')+
+   `<div class="actions">${st==='待就诊'?act('cancel','取消预约','btn outline',r.id):goto('/booking/'+d.id,'再次预约','btn soft')}${goto('/record/'+r.id,'查看详情','btn')}</div>`,'record');
+ }));
+}
+// 就医通知
+const messageTitle={book:'患者挂号成功',review:'评价通知消息',cancel:'预约已取消'};
+const messageSummary={book:'您的挂号已成功，请按时就诊！',cancel:'您的预约已取消，号源已释放。'};
+function messages(){
+ title('消息');
+ navigation('messages');
+ return `<div class="messages"><div class="message-title between"><h1>就医通知</h1>${goto('/notice-detail/all','全部通知'+icon('right',16),'inline')}</div>
+ ${join(state.messages,m=>goto('/notice-detail/'+m.id,`<div class="between"><h2>${m.read?'':'<i class="unread"></i>'}${messageTitle[m.type]}</h2><time>${shortDate(m.date)}</time></div>${messageSummary[m.type]?'<p>'+messageSummary[m.type]+'</p>':''}`,'block message'))}</div>`;
+}
+function noticeCard(m,focus){
+ const r=findRecord(m.record),d=docBy(r.doc);
+ const evaluation=m.type==='review';
+ const rows=evaluation?[
+  ['患者信息：',esc(r.name)],['服务医生：',hospital+' '+d.dep.name+' '+d.name],['就诊时间：',dateTime(r)],
+  ['备注','温馨提示：为医生的尽心服务打个分呗，你的好评是医生进步的最大动力~']
+ ]:[
+  ['医生：',d.name],['科室：',d.dep.name],['就诊时间：',dateTime(r)],['地点：',r.canceled?d.place:'请至'+d.place+'候诊'],['就诊号：',r.no+'号'],
+  ['备注',`姓名：${esc(r.name)}　${r.canceled?'该时段预约已取消，无需前往。':'就诊号：'+r.no+'号　温馨提醒：'+reminder}`]
+ ];
+ return `<article class="notice ${focus?'highlight':''}"><div class="flex"><span class="read-label ${m.read?'':'new'}">${m.read?'已读':'未读'}</span><h2>${messageTitle[m.type]}</h2><time>${shortDate(m.date)}</time></div>
+ ${evaluation?'':'<p>'+messageSummary[m.type]+'</p>'}${fields(rows,'notice-data')}
+ ${act('read-detail','查看详情'+icon('right',21),'between see',m.id)}</article>`;
+}
+function notices(){
+ title('就医通知');
+ const selected=part==='all'?null:state.messages.find(m=>m.id===part)||state.messages.find(m=>m.type!=='review');
+ if(selected&&!selected.read){selected.read=true;save()}
+ head.className='read-head';
+ head.innerHTML=`<div class="flex read-tools">${backBtn('/messages')}<span>${unread()}条未读</span><i></i>${act('read-all','全部标为已读')}</div>`;
+ const list=selected?[selected,...state.messages.filter(m=>m!==selected)]:state.messages;
+ return `<div class="notices">${join(list,m=>noticeCard(m,m===selected))}</div>`;
+}
+function readDetail(id){
+ const m=state.messages.find(m=>m.id===id);
+ m.read=true;save();
+ go((m.type==='review'?'/review/':'/record/')+m.record);
+}
+function readAll(){
+ const count=unread();
+ state.messages.forEach(m=>m.read=true);
+ save();render(true);
+ toast(count?'已全部标为已读':'暂无未读通知');
+}
+const ratings=['请为本次服务评分','很不满意','不满意','一般','满意','非常满意'];
+const starsMarkup=(score,interactive)=>join([1,2,3,4,5],n=>{
+ const star=icon('star',interactive?33:18,n<=score);
+ return interactive?act('rate',star,'',n,`aria-label="${n}星" aria-pressed="${n<=score}"`):star;
+});
+function reviewPage(){
+ const r=findRecord(part||'demo');
+ if(!r||!isCompleted(r))return missing();
+ const d=docBy(r.doc),existing=state.reviews.find(v=>v.record===r.id);
+ bar(existing?'评价详情':'就诊评价','/reviews');
+ chosenStars=existing?.stars||0;
+ const about=card(physician(d)+`<p class="hint line spaced">就诊人　${esc(r.name)}　｜　${dateTime(r)}</p>`);
+ if(existing)return wrap(about+card(`<h2>我的评价</h2><div class="stars">${starsMarkup(chosenStars,false)}<small>${ratings[chosenStars]}</small></div><p class="expert">${esc(existing.text)||'未填写文字评价'}</p><p class="hint">${existing.date}</p>`));
+ return wrap(about+card(`<form id="review-form"><h2 class="center">您对医生的服务满意吗？</h2><div class="stars" style="justify-content:center" id="rating">${starsMarkup(0,true)}</div>
+  <p id="score" class="center hint">${ratings[0]}</p>
+  <label class="field" style="margin-top:20px">评价内容（选填）<textarea rows="4" maxlength="200" placeholder="分享就诊体验，请勿填写个人隐私信息"></textarea></label>
+  <button type="submit" class="btn wide">提交评价</button></form>`));
+}
+function submitReview(){
+ if(!chosenStars){toast('请先选择星级');return}
+ const r=findRecord(part||'demo');
+ if(!state.reviews.some(v=>v.record===r.id)){
+  state.reviews.unshift({record:r.id,stars:chosenStars,text:$('#review-form textarea').value.trim(),date:relativeDate()});
+  save();
+ }
+ go('/reviews',true);toast('评价已提交');
+}
+function reviews(){
+ bar('我的评价','/me');
+ const completed=state.records.filter(isCompleted);
+ return wrap(completed.length?join(completed,r=>{
+   const d=docBy(r.doc),v=state.reviews.find(item=>item.record===r.id);
+   return goto('/review/'+r.id,`<div class="between"><h3>${d.dep.name}　${d.name}</h3><span class="blue inline">${v?'查看评价':'去评价'}${icon('right',16)}</span></div>
+   <p class="hint" style="margin:8px 0">${esc(r.name)}　${dateTime(r)}</p>${v?'<div class="stars">'+starsMarkup(v.stars,false)+'</div><p class="expert">'+esc(v.text)+'</p>':''}`,'block card');
+ }):empty('暂无可评价的挂号记录'));
+}
+
+// 个人中心及就诊人
+function me(){
+ title('我的');navigation('me');
+ const items=[['records','我的挂号','calendar'],['patients','就诊人管理','person'],['reviews','我的评价','star'],['settings','设置','gear']];
+ return wrap(`<div class="intro"><span class="face">${icon('person',39,true)}</span><div class="grow"><h2>示例用户</h2><p>默认就诊人　${esc(defaultPatient().name)}</p></div></div>`+
+  card(join(items,([key,label,ic])=>row('/'+key,`<span class="flex gap"><span class="blue">${icon(ic,22)}</span>${label}</span>`,key==='records'&&state.records.some(r=>status(r)==='待就诊')?'<span class="tag">待就诊</span>':'')),'list')+
+  `<p class="hint center" style="margin-top:20px">${hospital} · 演示版</p>`,'profile');
+}
+function settings(){
+ bar('设置','/me');
+ return wrap(card(act('toggle-badge',`<div>消息角标<small>在底部导航显示未读通知数量</small></div><span class="switch"></span>`,'row','','role="switch" aria-checked="'+state.showBadge+'"'),'list')+
+  card(`<h2>关于本应用</h2><p class="expert">${hospital} · 本地演示版</p><p class="expert">本应用仅使用示例资料，所有操作均为模拟。就诊人、挂号、消息、评价和设置都保存在当前浏览器内。清除浏览器数据会移除这些记录。</p>`));
+}
+function patients(){
+ bar('就诊人管理','/me');
+ dock(goto('/add-patient',icon('plus')+'新增就诊人','btn grow'));
+ return wrap(join(state.patients,p=>{
+  const selected=p.id===state.defaultPatient;
+  return card(`<div class="flex gap"><span class="face">${icon('person')}</span><strong>${esc(p.name)}</strong><small class="muted">${esc(p.relation)}</small>${selected?'<span class="tag">默认</span>':''}</div>`+
+   (state.patients.length>1?`<div class="line actions">${selected?'':act('set-default','设为默认','blue',p.id)}${act('remove-patient','移除','muted',p.id)}</div>`:''));
+ }));
+}
+function addPatient(){
+ bar('新增就诊人','/patients');
+ return wrap(card(`<form id="add-form" autocomplete="off">
+  <label class="field">就诊人姓名<input name="name" maxlength="12" required placeholder="请填写示例姓名"></label>
+  <label class="field">与本人关系<select name="relation">${join(['家人','本人','父母','子女','其他'],x=>'<option>'+x+'</option>')}</select></label>
+  <p class="hint" style="margin-bottom:16px">仅供模拟挂号，请勿填写真实个人信息。</p>
+  <button class="btn wide" type="submit">保存就诊人</button></form>`));
+}
+let newPatientId='';
+function savePatient(form){
+ const data=new FormData(form), name=String(data.get('name')).trim();
+ if(!/^[\u3400-\u9fffA-Za-z· ]{2,12}$/.test(name)){toast('请填写 2 至 12 位中文或英文示例姓名');return}
+ if(state.patients.some(p=>p.name===name)){toast('该就诊人已存在');return}
+ const p={id:uid(),name,relation:data.get('relation'),cardNo:sampleCard()};
+ state.patients.push(p); save();
+ if(params.has('booking')&&history.state?.from?.startsWith('/confirm/'))newPatientId=p.id;
+ back('/patients');toast('已添加就诊人');
+}
+function removePatient(id){
+ if(state.patients.length<2)return;
+ if(state.records.some(r=>r.patientId===id&&status(r)==='待就诊')){toast('该就诊人仍有待就诊预约');return}
+ askConfirm('移除就诊人','确认移除'+findPatient(id).name+'吗？历史挂号记录将保留。','确认移除',()=>{
+  state.patients=state.patients.filter(p=>p.id!==id);
+  if(state.defaultPatient===id)state.defaultPatient=state.patients[0].id;
+  save();render(true);toast('已移除就诊人');
+ },true);
+}
+// 首页服务
+const bills={
+ rx:{item:'复诊处方单',dept:'皮肤科',lines:[['示例外用乳膏 A','1 支','18.00'],['示例润肤乳 B','1 瓶','24.00']],sum:'42.00'},
+ lab:{item:'检验申请单',dept:'内分泌科',lines:[['血常规','1 次','20.00'],['血糖检测','1 次','6.00']],sum:'26.00'}
+};
+function bill(key){
+ const b=bills[key],paid=state.bills[key];
+ if(!paid)dock(act('pay','模拟缴费　¥'+b.sum,'btn grow',key));
+ return card(`<div class="between"><h2>${b.item}</h2><span class="tag ${paid?'green':''}">${paid?'已缴费':'待缴费'}</span></div>
+ <div class="spaced line">${fields([['就诊人',sampleName],['开单科室',b.dept],['医院',hospital]])}</div>`)+
+ card(`<h2>费用明细</h2>${join(b.lines,([name,count,value])=>`<div class="fee-row"><div>${name}　<span>${count}</span></div>¥${value}</div>`)}
+ <div class="between spaced line">合计 ${fee(b.sum)}</div>`)+
+ card(`<p class="hint">${paid?'模拟缴费已完成，没有产生实际扣费。':'示例账单，仅演示缴费流程，无需真实支付。'}</p>`);
+}
+function followUp(){
+ const list=state.records.filter(isCompleted);
+ return card('<h2>在线复诊</h2><p class="expert">选择已有就诊记录，查看线上一对一复诊服务。</p>')+
+ join(list,r=>card(physician(docBy(r.doc))+`<p class="expert">就诊人　${esc(r.name)}　｜　${dateTime(r)}</p><div class="actions">${goto('/consult/'+r.doc+'?follow='+r.id,'申请复诊','btn')}</div>`));
+}
+function askList(){
+ return card(`<h2>图文咨询</h2><p class="hint">选择医生，填写想咨询的问题。内容仅保存在此设备。</p>`)+
+ join([doctors[0],doctors[3],doctors[6],doctors[18]],d=>goto('/consult/'+d.id,physician(d)+`<div class="between line spaced"><small class="grow muted">${d.skills}</small><span class="blue inline">咨询${icon('right',16)}</span></div>`,'block card'));
+}
+function consult(){
+ const d=docBy(part);
+ if(!d)return missing();
+ const r=findRecord(params.get('follow')),kind=r?'在线复诊':'图文咨询';
+ bar(kind,r?'/service/follow':'/service/ask');
+ const list=state.questions.filter(v=>v.doc===d.id&&v.kind===kind);
+ return wrap(card(physician(d))+
+ card(`<form id="consult-form">
+ <label class="field">就诊人${r?'<p class="expert">'+esc(r.name)+'</p>':`<select name="patient">${join(state.patients,p=>`<option value="${p.id}" ${p.id===state.defaultPatient?'selected':''}>${esc(p.name)}</option>`)}</select>`}</label>
+ <label class="field">问题描述<textarea name="question" maxlength="300" required placeholder="请填写模拟问题，不要输入真实病历或个人信息" rows="5"></textarea></label>
+ <p class="hint" style="margin-bottom:14px">此为演示功能，提交后仅保存在本地，没有医生接收或回复。</p>
+ <button type="submit" class="btn wide">模拟提交${r?'复诊申请':'咨询'}</button></form>`)+
+ (list.length?card('<h2>本地提交记录</h2>'+join(list,v=>`<p class="hint line spaced">${esc(v.name)}　${v.date}</p><p>${esc(v.text)}</p>`)):''));
+}
+function saveConsult(form){
+ const data=new FormData(form),text=data.get('question').trim();
+ if(!text){toast('请填写模拟问题');return}
+ const r=findRecord(params.get('follow'));
+ state.questions.unshift({name:r?r.name:findPatient(data.get('patient')).name,date:relativeDate(),text,doc:part,kind:r?'在线复诊':'图文咨询'});
+ save();render();toast('已提交，记录保存在本地');
+}
+const guide={
+ rules:['提供从今天起连续 7 天的示例号源。已过时段和满号时段不可选。','每次挂号需选择一名就诊人。同一就诊人不能在相同时段重复预约。','在预约开始前，可从「我的」进入「我的挂号」取消预约。取消后号源自动释放。','所有号源、收费及挂号信息均为示例，无法用于实际就诊。'],
+ steps:['在首页选择科室，也可以在搜索框查找医生、科室或疾病。','选择医生、日期和时段，点击「下一步」。','选择就诊人并核对挂号信息，点击「确认提交」。','在「消息」查看挂号通知，在「我的挂号」查看就诊号和地点。']
+};
+function service(){
+ const item=[...services,...promos].find(([key])=>key===part);
+ if(!item)return missing();
+ bar(item[1]);
+ let body='';
+ switch(part){
+  case 'follow':body=followUp();break;
+  case 'ask':body=askList();break;
+  case 'rx':case 'lab':body=bill(part);break;
+  case 'drugs':case 'fees':{
+   const rows=part==='drugs'?
+    [['示例外用乳膏 A','15 g / 支','18.00'],['示例润肤乳 B','100 mL / 瓶','24.00'],['生理性海水鼻腔喷雾','50 mL / 瓶','32.00'],['医用敷贴','10 片 / 盒','12.00']]:
+    [['普通门诊挂号费','主治医师 · 次','15.00'],['专家门诊挂号费','副主任医师 · 次','25.00'],['专家门诊挂号费','主任医师 · 次','35.00'],['血常规','次','20.00'],['血糖检测','次','6.00']];
+   body=card(`<h2>${part==='drugs'?'药品与耗材目录':'门诊收费项目'}</h2><p class="hint">以下为示例项目和价格，仅供展示。</p>`+
+    join(rows,([name,unit,price])=>`<div class="fee-row"><div><strong>${name}</strong><span>${unit}</span></div>¥${price}</div>`));
+   break;
+  }
+  case 'subjects':body=card(join(departments,d=>row('/doctors/'+d.id,d.name,'<small>门诊'+d.floor+'楼</small>')),'list');break;
+  case 'license':body=card('<h2>执业信息公示</h2><p class="hint">'+hospital+' · 示例医师名录</p>')+
+   join(departments,d=>card(`<h3>${d.name}</h3>`+join(doctors.filter(v=>v.dep===d),v=>row('/booking/'+v.id,v.name+'　'+v.rank,'<span class="tag green">在岗</span>'))));break;
+  default:body=card(`<h2>${item[1]}</h2><ol>${join(guide[part],v=>'<li>'+v+'</li>')}</ol>`,'text')+goto('/departments','选择科室','btn wide spaced');
+ }
+ return wrap(body);
+}
+
+// 资讯
+const articles=[
+ ['guide',0,'门诊预约挂号与就诊服务指南',0,['本院演示系统提供七天内的预约号源。可在首页选择特色专科，或点击「查看更多」浏览全部科室。','确认预约前，请核对就诊人、科室和时段。预约后，消息页会新增一条挂号成功通知。','如需调整时间，请先在「我的挂号」中取消原预约，再选择合适的时段。']],
+ ['log',1,'如何整理个人健康记录',1,['可以按日期整理每次就诊的科室、检查名称和报告，把想向医生了解的事项列在同一页。','记录日常变化时，写下时间、持续多久以及当时的活动，方便在就诊时回顾经过。','收好纸质资料，电子文档按年月分类，妥善保护姓名和证件号码等个人信息。']],
+ ['floor',0,'门诊楼各科室楼层分布公告',3,Array.from('一二三四五',f=>'门诊'+f+'楼设有'+departments.filter(d=>d.floor===f).map(d=>d.name).join('、')+'。')],
+ ['questions',1,'复诊前，试试这样整理问题清单',5,['复诊前可以回顾上次就诊的记录，将希望医生解答的问题按重要程度排列。','把检查报告按时间整理好，标记需要进一步了解的项目。也可以提前写下两次就诊之间发生的变化。','沟通时，可记录医生解释的要点，遇到听不懂的地方及时询问。']]
+];
+const categories=['医院公告','健康资讯'];
+function news(){
+ title('资讯');navigation('news');
+ const filter=params.get('category')||'全部';
+ head.innerHTML='<h1 class="center" style="line-height:48px">资讯</h1><div class="tabs">'+join(['全部',...categories],x=>act('category',x,'',x,`aria-pressed="${filter===x}"`))+'</div>';
+ return wrap(card(join(articles.filter(a=>filter==='全部'||categories[a[1]]===filter),([id,c,label,days])=>
+  goto('/article/'+id,`<div class="grow"><h2>${label}</h2><small>${categories[c]}　${relativeDate(-days)}</small></div><span class="thumb ${c?'green':''}">${icon(c?'heart':'file',34)}</span>`,'row article-row')),'list'));
+}
+function article(){
+ const item=articles.find(a=>a[0]===part);
+ if(!item)return missing();
+ const [,c,label,days,paragraphs]=item;
+ bar(categories[c],'/news');
+ return wrap(card(`<h1>${label}</h1><p class="hint">${hospital}　${relativeDate(-days)}</p><div class="text">${join(paragraphs,x=>'<p>'+x+'</p>')}</div>`,'article'));
+}
+// 统一处理导航和表单
+const pages={
+ home,departments:allDepartments,search:searchPage,doctors:doctorsPage,booking,confirm:confirmPage,
+ success:successPage,record:appointmentPage,appointment:appointmentPage,records,messages,'notice-detail':notices,
+ notifications:notices,review:reviewPage,reviews,me,patients,'add-patient':addPatient,settings,
+ service,consult,news,article
+};
+function render(keepScroll=false){
+ const top=keepScroll?main.scrollTop:0;
+ route=href();
+ const [path,query]=route.split('?');
+ [page,part='']=path.split('/').filter(Boolean);
+ page=page||'home';
+ params=new URLSearchParams(query);
+ if(newPatientId&&page==='confirm')changeParams({patient:newPatientId});
+ newPatientId='';
+ if(popup.open)popup.close();
+ head.className='';
+ head.innerHTML=foot.innerHTML='';
+ main.className=page==='home'||page==='messages'?'white':'';
+ $('meta[name="theme-color"]').content=page==='home'?'#3d7efa':'#ffffff';
+ main.innerHTML=Object.hasOwn(pages,page)?pages[page]():missing();
+ main.scrollTop=top;
+}
+function update(obj,keep=true){
+ changeParams(obj);render(keep);
+}
+const actions={
+ back, 'read-all':readAll,'read-detail':readDetail,
+ keyword:q=>{$('#query').value=q;updateSearch(q)},
+ day:date=>update({date,slot:null}),
+ slot:v=>{const [date,slot]=v.split('|');update({date,slot})},
+ next:date=>go('/confirm/'+bookingDoc().id+'?date='+date+'&slot='+selectedSlot()),
+ patient:id=>update({patient:id}),
+ 'submit-booking':submitBooking,
+ cancel:cancelRecord,directions,'card-number':showCardNumber,
+ 'remove-patient':removePatient,
+ 'set-default':id=>{state.defaultPatient=id;save();render(true);toast('默认就诊人已更新')},
+ 'toggle-badge':()=>{state.showBadge=!state.showBadge;save();render(true)},
+ rate:n=>{chosenStars=Number(n);$('#rating').innerHTML=starsMarkup(chosenStars,true);$('#score').textContent=ratings[chosenStars]},
+ category:category=>update({category},false),
+ pay:key=>askConfirm('确认模拟缴费','演示金额 ¥'+bills[key].sum+'，不会产生实际扣费。','确认缴费',()=>{
+   state.bills[key]=true;save();render();toast('模拟缴费成功');
+ })
+};
+$('#app').addEventListener('click',event=>{
+ const button=event.target.closest('button');
+ if(!button||button.disabled)return;
+ const {go:target,action,value}=button.dataset;
+ if(target||action)event.preventDefault();
+ if(target)go(target);
+ else if(action)actions[action](value);
+});
+head.addEventListener('input',e=>{if(e.target.id==='query')updateSearch(e.target.value)});
+$('#app').addEventListener('submit',event=>{
+ event.preventDefault();
+ const form=event.target;
+ switch(form.id){
+ case 'search-form':{
+  const input=$('#query');
+  updateSearch(input.value);
+  if(input.value.trim())input.blur();else{input.focus();toast('请输入搜索关键词')}
+  break;
+ }
+ case 'add-form':savePatient(form);break;
+ case 'review-form':submitReview();break;
+ case 'consult-form':saveConsult(form);break;
+ }
+});
+function locationChanged(){if(route!==href())render()}
+window.addEventListener('hashchange',locationChanged);
+window.addEventListener('popstate',locationChanged);
+window.addEventListener('storage',event=>{
+ if(event.key===storageKey&&event.newValue){
+  state=readState()||state;
+  if(!main.querySelector('form'))render(true);
+ }
+});
+if(!readState())save();
+render();
+</script>
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
+</script>
+</body>
+</html>
