@@ -290,11 +290,38 @@ small{font-size:13px}
 [aria-checked=true] .switch:before{margin-left:auto}
 .stars{display:flex;gap:5px;align-items:center;color:#ffc047}
 .stars button{display:grid;place-items:center;width:48px;height:50px}
-.profile{background:linear-gradient(#ddebff,transparent 230px);padding-top:calc(18px + var(--top))}
-.profile .intro{background:none;color:var(--dark);padding:13px 6px}
-.profile .intro p{color:#7486a1}
-.profile .intro .face{width:62px;height:62px;background:white}
-.profile .intro svg{width:39px;height:39px;color:#5a98ff}
+
+/* 个人中心 */
+.profile,.account{min-height:100%;background:#f8f8f8}
+.profile-banner{position:relative;isolation:isolate;min-height:calc(clamp(90px,25.6cqw,105px) + var(--top));padding:var(--top) 2.4cqw 0 4cqw;gap:5.4cqw;color:white;background:linear-gradient(102deg,#5e9bea,#007ee6)}
+.profile-waves{position:absolute;inset:auto 0 0;width:100%;height:clamp(90px,25.6cqw,105px);z-index:-1}
+.user-avatar{width:clamp(48px,14.36cqw,58px);height:auto;border-radius:50%;background:#f2f2f2}
+.profile-banner h1{font-weight:400;font-size:clamp(18px,4.85cqw,21px);letter-spacing:.03em}
+.account-link{margin-left:auto;gap:2px;font-size:clamp(14px,3.75cqw,16px);white-space:nowrap}
+.profile-list{background:white;border-bottom:1px solid #dedede}
+.profile-entry{width:100%;padding-left:4cqw;gap:3.5cqw;color:#818181;text-align:left}
+.profile-icon{width:clamp(28px,8.2cqw,34px);height:auto}
+.profile-label{min-height:clamp(50px,13.55cqw,56px);padding:6px 3.25cqw 6px 0;gap:1.6cqw;font-size:clamp(14px,3.72cqw,16px)}
+.profile-entry+.profile-entry .profile-label{border-top:1px solid #e6e6e6}
+.profile-label>span{white-space:nowrap;margin-right:auto}
+.profile-label small{color:#888;font-size:clamp(11px,2.82cqw,12px);line-height:1.45;text-wrap:balance}
+.profile-label svg{color:#cdd1d7}
+.profile-footer{font-size:12px;color:#96999e;padding:11px 0}
+@container(max-width:387px){
+ .profile-label small{font-size:12px;margin-left:6px}
+}
+.senior-links .row{font-size:21px;min-height:72px}
+.senior-links p{font-size:17px;padding:16px 4px;line-height:1.8;color:#576270}
+
+/* 账号设置 */
+.account{padding-bottom:calc(32px + var(--safe))}
+.account-row{width:100%;padding:5px 3.65cqw 5px 4cqw;gap:5px;min-height:clamp(48px,12.6cqw,54px);background:white;color:#666;font-size:16px;border-bottom:1px solid #f2f2f2}
+.account-row:last-of-type{margin-top:16px;border-top:1px solid #f2f2f2}
+.account-value{margin-left:auto;color:#333;font-size:15px}
+.account-row .user-avatar{width:35px}
+.account-row>svg{color:#c5c5c5}
+.account-actions{padding:clamp(70px,20.5cqh,180px) 4cqw 0}
+.account-close{width:100%;border-radius:4px;background:#4388fc;color:white;font-size:16px;min-height:46px;box-shadow:0 4px 9px #357bff52}
 .tabs{display:flex;padding:4px;background:#fff;border-bottom:1px solid var(--line)}
 .tabs button{flex:1;font-size:15px;position:relative}
 .tabs button[aria-pressed=true]{font-weight:600;color:var(--blue)}
@@ -413,7 +440,37 @@ function portrait(n=0){
  <path d="M24 47q-7 1-7 10t7-1M40 47q5 1 5 9" fill="none" stroke="#667e9b" stroke-width="1.5"/><circle cx="45" cy="57" r="2.7" fill="#576d8b"/><circle cx="45" cy="57" r="1.5" fill="#bcd4e6"/></g>`,64,64);
 }
 
-// 科室、医生与演示数据
+// 个人中心头像、波浪和列表图标
+const userAvatar=svg(`
+ <path fill="#335ee7" d="M12 65Q16 51 28 49H36Q49 51 52 65Z"/>
+ <path fill="#ffe2d0" d="M28 42H36V49Q32 55 28 49Z"/>
+ <path fill="#ffebdd" d="M20 25Q19 13 32 13T44 26V30C48 28 46 35 43 35Q40 46 32 47Q24 46 21 35C18 35 16 28 20 30Z"/>
+ <path fill="#384552" d="M20 30Q16 18 20 16Q22 7 34 11Q42 16 47 14L45 17Q48 19 43 30L41 21Q33 28 23 22Z"/>`,56,64,'user-avatar');
+const profileWaves=`<svg aria-hidden="true" class="profile-waves" viewBox="0 0 440 100" preserveAspectRatio="none">
+ <g fill="#0067db" opacity=".16">
+  <circle cx="313" cy="28" r="3.3"/><circle cx="324" cy="35" r="2.4"/><circle cx="304" cy="41" r="1.7"/>
+  <path d="M305 29Q305 27 307 29Q313 36 320 28Q322 26 321 30L317 35L318 55H315L313 43L312 55H310L311 35ZM318 36Q324 42 330 35L331 36L327 40V56H325L324 46L323 56H321V41ZM299 41Q304 46 309 41V43L306 45L307 55H305L304 49L303 55H301L302 45Z"/>
+ </g>
+ <path fill="#117be8" opacity=".66" d="M0 70Q100 108 173 93C220 82 282 34 363 62S410 76 440 71V100H0Z"/>
+ <path fill="#007be5" d="M0 85C76 42 108 72 179 100H0Z"/>
+ <path fill="#176ce9" opacity=".54" d="M227 100C270 83 267 114 307 87S356 104 404 77Q426 67 440 68V100Z"/>
+</svg>`;
+const profileIcons={
+ id:['#7099fa','<rect x="6.5" y="10" width="19" height="13" rx="1"/><circle cx="12" cy="15" r="1.9" fill="currentColor"/><path d="M8.8 20Q9 16.8 12 16.8T15.2 20Z" fill="currentColor"/><path d="M16.5 14h3m-3 2.5h5m-5 2.5h6.5" stroke="currentColor" stroke-linecap="round"/>'],
+ people:['#61c4f4','<circle cx="13.3" cy="10.6" r="4.2"/><path d="M6 24Q6 16 13.3 16T20.6 24Q20.6 25.4 19 25.4H7.5Q6 25.4 6 24ZM18 8A3.6 3.6 0 0 1 17 15Q20.4 12.6 18 8ZM18 16.3Q25.4 16 26 23Q26 24.5 24.7 24.5H22Q22 18.9 18 16.3Z"/>'],
+ follow:['#32b8fe','<path d="M11.5 8H20.5L25 16L20.5 24H11.5L7 16Z" stroke="white" stroke-linejoin="round"/><text x="16" y="19.3" text-anchor="middle" fill="currentColor" font-weight="700" font-size="8.5">复</text>'],
+ archive:['#7099fa','<path d="M7 18L10 8.5H22L25 18" stroke="white" stroke-width="1.6" stroke-linejoin="round" fill="none"/><path d="M6 18H13V20Q13 21.5 14.5 21.5H17.5Q19 21.5 19 20V18H26V23Q26 25 24 25H8Q6 25 6 23Z"/><path d="M12 11.3h8m-9 2.2h10m-11 2.2h12" stroke="white" stroke-linecap="round" stroke-width=".9"/>'],
+ eye:['#ff9537','<path d="M6 16Q16 4 26 16Q16 28 6 16Z"/><circle cx="16" cy="16" r="3.8" fill="currentColor"/><ellipse cx="16" cy="16" rx="1.5" ry="2"/>'],
+ pin:['#ffbf00','<path fill-rule="evenodd" d="M16 24C13 22 10 18 10 14A6 6 0 0 1 22 14Q22 19 16 24ZM16 12a1.6 1.6 0 1 0 .01 0Z"/>'],
+ care:['#2cb2fc','<path d="M8.5 16L16 9L23.5 16" fill="none" stroke="white" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2"/><path fill-rule="evenodd" d="M9.5 17.5L16 11.5L22.5 17.5V22Q22.5 23 21.5 23H10.5Q9.5 23 9.5 22ZM16 21Q12 18 14 17Q15 16 16 17Q17 16 18 17Q20 18 16 21Z"/>'],
+ gear:['#bfbfbf',`<path transform="translate(4 4)" d="${outlines.gear}" fill-rule="evenodd"/>`]
+};
+function profileIcon(key){
+ const [color,shape]=profileIcons[key];
+ return svg(`<circle cx="16" cy="16" r="16" fill="${color}"/><g fill="white" color="${color}">${shape}</g>`,32,32,'profile-icon');
+}
+
+// 科室、医生与本地数据
 const promos=[['follow','在线复诊','线上一对一'],['rx','互联网处方单','复诊处方缴费'],['ask','图文咨询','专家在线解答'],['lab','检验检查','检验检查缴费']];
 const services=[['drugs','可购药品',3],['subjects','诊疗科目',0],['fees','价格公示',1],['license','执业情况',3],['rules','预约规则',0],['steps','就诊流程',1]];
 const departments=[
@@ -451,10 +508,10 @@ const dateTime=r=>r.date.slice(0,4)+'年'+shortDate(r.date)+' '+(r.range||timeRa
 const ended=(date,i)=>new Date(date+'T'+times[i]+':00')<=new Date();
 const uid=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7);
 const storageKey='example-hospital-v2';
-const sampleName='张珈源';
-const sampleCard=()=>'8'+Array.from({length:15},()=>Math.floor(Math.random()*10)).join('');
+const accountName='张珈源';
+const generateCardNumber=()=>'8'+Array.from({length:15},()=>Math.floor(Math.random()*10)).join('');
 function seed(){
- const patient={id:'p1',name:sampleName,relation:'本人',cardNo:'8183184363197869'};
+ const patient={id:'p1',name:accountName,relation:'本人',cardNo:'8183184363197869'};
  // 历史预约保留原始时段和费用，不占用当前排班中的半小时号源。
  const demo={id:'demo',patientId:patient.id,name:patient.name,cardNo:patient.cardNo,doc:'derm-0',
    date:'2026-12-09',range:'16:00~16:04',fee:18,no:136,completed:true,canceled:false};
@@ -624,7 +681,7 @@ function booking(){
  dock(`<div class="grow"><small class="muted">挂号费　</small>${fee(d.fee)}</div>`+act('next','下一步','btn',date,valid?'':'disabled'));
  return wrap(card(physician(d)+`<div class="expert">擅长：${d.skills}</div>`,'doctor-card')+
    card(`<div class="between"><h2>选择日期</h2><small class="muted">${date.slice(0,4)}年${shortDate(date)}　${week(date)}</small></div><div class="days">${dates}</div>`,'schedule')+
-   card(`<div class="between"><h2>选择时段</h2><small class="muted">示例号源 · 灰色时段不可约</small></div>${slots}`,'schedule'),'book-pad');
+   card(`<div class="between"><h2>选择时段</h2><small class="muted">灰色时段不可约</small></div>${slots}`,'schedule'),'book-pad');
 }
 function patientOption(p,selected){
  return act('patient',`<span class="face">${icon('person')}</span><strong class="grow">${esc(p.name)}</strong><small class="muted">${esc(p.relation)}</small>${selected?'<span class="check">'+icon('check',15)+'</span>':'<span class="radio"></span>'}`,'flex patient',p.id,`aria-pressed="${selected}"`);
@@ -652,7 +709,7 @@ function confirmPage(){
  return wrap(card(`<div class="between" style="margin:-6px 0 8px"><h2>选择就诊人</h2>${goto('/add-patient?booking=1',icon('plus',16)+'新增就诊人','blue inline')}</div>`+
    join(state.patients,item=>patientOption(item,p.id===item.id)))+
    card('<h2>挂号信息</h2>'+bookingInfo(d,{date,slot}))+
-   `<p class="hint" style="margin:12px 4px">请核对就诊人和就诊时间。此为模拟挂号，不会产生真实预约或扣费。</p>`);
+   `<p class="hint" style="margin:12px 4px">请核对就诊人和就诊时间。挂号记录仅保存在当前浏览器内，不会向医院提交预约或产生扣费。</p>`);
 }
 function notifyRecord(r,type){
  state.messages.unshift({id:uid(),type,date:relativeDate(),record:r.id,read:false});
@@ -681,9 +738,9 @@ function successPage(){
  title('挂号成功');
  head.innerHTML=`<div class="topbar"><span></span><h1>挂号结果</h1>${goto('/home','完成','blue')}</div>`;
  dock(goto('/record/'+r.id,'查看挂号记录','btn soft grow')+goto('/messages','查看消息','btn grow'));
- return wrap(`<div class="success">${icon('check',58)}<h1>挂号成功</h1><p>${st==='待就诊'?'您的挂号已成功，请按时就诊！':'本次就诊已结束，可在挂号记录中查看详情。'}</p></div>`+
+ return wrap(`<div class="success">${icon('check',58)}<h1>挂号成功</h1><p>${st==='待就诊'?'挂号记录已保存在当前浏览器内。':'本次就诊已结束，可在挂号记录中查看详情。'}</p></div>`+
    card(`<div class="ticket">就诊号<b>${r.no}</b> 号　<span class="tag ${st==='待就诊'?'green':'gray'}">${st}</span></div>`+bookingInfo(d,r,r.name))+
-   card(`<h3>温馨提醒</h3><p class="expert">${reminder}</p><p class="hint" style="margin-top:8px">示例挂号记录，仅用于体验流程。</p>`));
+   card(`<h3>温馨提醒</h3><p class="expert">${reminder}</p><p class="hint" style="margin-top:8px">此记录未同步至医院，不能作为就诊凭证。</p>`));
 }
 function appointmentPage(r=part?findRecord(part):state.records[0]){
  if(!r)return missing();
@@ -744,7 +801,7 @@ function records(){
 }
 // 就医通知
 const messageTitle={book:'患者挂号成功',review:'评价通知消息',cancel:'预约已取消'};
-const messageSummary={book:'您的挂号已成功，请按时就诊！',cancel:'您的预约已取消，号源已释放。'};
+const messageSummary={book:'挂号记录已保存在当前浏览器内。',cancel:'您的预约已取消，号源已释放。'};
 function messages(){
  title('消息');
  navigation('messages');
@@ -823,17 +880,99 @@ function reviews(){
 }
 
 // 个人中心及就诊人
+const profileMenu=[
+ {path:'/patients',label:'就诊人管理',icon:'id'},
+ {path:'/me/cards',label:'就诊卡管理',icon:'people',view:visitCards},
+ {path:'/me/follow',label:'我的复诊单',icon:'follow',view:followOrders},
+ {path:'/me/prescriptions',label:'我的处方单',icon:'people',view:prescriptions},
+ {path:'/me/health',label:'健康档案',icon:'archive',view:healthFile},
+ {path:'/me/favorites',label:'我的关注',icon:'eye',view:()=>empty('暂无关注的医生')},
+ {path:'/records',label:'我的预约',icon:'people'},
+ {path:'/me/addresses',label:'我的地址',icon:'pin',view:()=>empty('暂无收货地址')},
+ {path:'/me/senior',label:'长辈版',icon:'people',view:seniorPage},
+ {path:'/me/waitlist',label:'候补订单',icon:'people',view:()=>empty('暂无候补订单')},
+ {path:'/me/care',label:'我的居家护理',icon:'care',note:'用于查看患者自己购买的居家护理订单',view:()=>empty('暂无居家护理订单')},
+ {path:'/settings',label:'设置',icon:'gear',note:'包含清除缓存、联系客服、用户隐私协议、注销账号'}
+];
 function me(){
+ if(part){
+  const item=profileMenu.find(v=>v.path==='/me/'+part);
+  if(!item)return missing();
+  bar(item.label,'/me');
+  return wrap(item.view());
+ }
  title('我的');navigation('me');
- const items=[['records','我的挂号','calendar'],['patients','就诊人管理','person'],['reviews','我的评价','star'],['settings','设置','gear']];
- return wrap(`<div class="intro"><span class="face">${icon('person',39,true)}</span><div class="grow"><h2>示例用户</h2><p>默认就诊人　${esc(defaultPatient().name)}</p></div></div>`+
-  card(join(items,([key,label,ic])=>row('/'+key,`<span class="flex gap"><span class="blue">${icon(ic,22)}</span>${label}</span>`,key==='records'&&state.records.some(r=>status(r)==='待就诊')?'<span class="tag">待就诊</span>':'')),'list')+
-  `<p class="hint center" style="margin-top:20px">${hospital} · 演示版</p>`,'profile');
+ $('meta[name="theme-color"]').content='#308fe9';
+ const list=join(profileMenu,item=>goto(item.path,profileIcon(item.icon)+
+   `<span class="profile-label flex grow"><span>${item.label}</span>${item.note?'<small>'+item.note+'</small>':''}${icon('right',18)}</span>`,'profile-entry flex'));
+ return `<div class="profile">
+  <div class="profile-banner flex">${profileWaves}${userAvatar}<h1>${accountName}</h1>
+    ${goto('/account-settings','账号设置'+icon('right',16),'inline account-link')}
+  </div>
+  <div class="profile-list">${list}</div>
+  <p class="profile-footer center">${hospital}</p>
+ </div>`;
 }
+function visitCards(){
+ return join(state.patients,p=>card(`<h2 class="between">${esc(p.name)}<small class="tag">${esc(p.relation)}</small></h2>`+
+   fields([['就诊卡号',esc(p.cardNo)],['就诊医院',hospital]])))+
+   goto('/patients','就诊人管理','btn soft wide spaced');
+}
+function followOrders(){
+ const orders=state.questions.filter(q=>q.kind==='在线复诊');
+ const list=join(orders,q=>card(`<h2>${docBy(q.doc).dep.name} · ${docBy(q.doc).name}</h2>
+   <p class="hint">${esc(q.name)}　${esc(q.date)}</p><p class="expert">${esc(q.text)}</p>`));
+ const start=goto('/service/follow','申请复诊','btn soft');
+ return list?list+card(start,'center'):empty('暂无复诊单',start);
+}
+function prescriptions(){
+ const b=bills.rx;
+ return card(row('/service/rx',b.item+`<small>${accountName}　${b.dept}　¥${b.sum}</small>`,
+  `<span class="tag ${state.bills.rx?'green':''}">${state.bills.rx?'已缴费':'待缴费'}</span>`),'list');
+}
+function healthFile(){
+ const p=defaultPatient();
+ return card('<h2>基本信息</h2>'+fields([['就诊人',esc(p.name)],['与本人关系',esc(p.relation)],['就诊卡号',esc(p.cardNo)],['血型','未填写'],['过敏史','未填写']]))+
+  card(row('/patients','就诊人管理','<small>切换默认就诊人</small>'),'list');
+}
+function seniorPage(){
+ return `<div class="senior-links">${card(row('/departments','选择科室挂号')+row('/records','我的预约')+
+  row('/me/cards','查看就诊卡')+row('/patients','就诊人管理'),'list')}
+  <p>这里提供常用服务的大字入口。其他页面也可以用双指张开放大查看。</p></div>`;
+}
+const accountFields=[
+ ['头像',userAvatar,'当前使用系统默认头像。'],
+ ['用户名',accountName,'当前用户名为'+accountName+'。切换默认就诊人不会更改用户名。'],
+ ['定位','上海市 奉贤区','当前服务区域为上海市奉贤区，未读取设备位置。'],
+ ['手机号','181****3663','为保护隐私，手机号仅显示前三位和后四位。']
+];
+function accountSettings(){
+ title('账号设置');
+ head.innerHTML=`<div class="topbar">${backBtn('/me')}<h1>账号设置</h1></div>`;
+ return `<div class="account">
+  ${join(accountFields,([label,value],i)=>act('account-field',label+'<span class="account-value">'+value+'</span>'+icon('right',17),'account-row flex',i))}
+  <div class="account-actions">${act('close-account','注销账号','account-close')}</div>
+ </div>`;
+}
+function showAccountField(i){
+ const [label,,message]=accountFields[i];
+ askConfirm(label,message,'知道了');
+}
+function closeAccount(){
+ askConfirm('注销账号','确认注销账号吗？此操作不会提交注销申请，也不会清除本地数据。','确认注销',
+  ()=>toast('账号未注销，本地数据已保留'),true);
+}
+const settingsHelp={
+ '清除缓存':'可在浏览器设置中清除缓存的图片和文件。如需保留挂号记录，请保留网站数据。',
+ '联系客服':'本页面未接入在线客服。如需咨询，请通过医院官方渠道联系服务台。',
+ '用户隐私协议':'就诊人、挂号、咨询和评价仅保存在当前浏览器内，不会发送至医院。请勿输入真实病历或证件号码。'
+};
 function settings(){
  bar('设置','/me');
  return wrap(card(act('toggle-badge',`<div>消息角标<small>在底部导航显示未读通知数量</small></div><span class="switch"></span>`,'row','','role="switch" aria-checked="'+state.showBadge+'"'),'list')+
-  card(`<h2>关于本应用</h2><p class="expert">${hospital} · 本地演示版</p><p class="expert">本应用仅使用示例资料，所有操作均为模拟。就诊人、挂号、消息、评价和设置都保存在当前浏览器内。清除浏览器数据会移除这些记录。</p>`));
+  card(join(Object.keys(settingsHelp),label=>act('settings-help',label+icon('right',16),'row',label))+
+   row('/account-settings','账号设置','<small>注销账号</small>'),'list')+
+  card(`<h2>关于本应用</h2><p class="expert">${hospital}</p><p class="expert">可查看科室排班，管理就诊人、挂号记录、消息和评价。数据仅保存在当前浏览器内，未与医院系统同步。清除网站数据会移除这些记录。</p>`));
 }
 function patients(){
  bar('就诊人管理','/me');
@@ -847,17 +986,17 @@ function patients(){
 function addPatient(){
  bar('新增就诊人','/patients');
  return wrap(card(`<form id="add-form" autocomplete="off">
-  <label class="field">就诊人姓名<input name="name" maxlength="12" required placeholder="请填写示例姓名"></label>
+  <label class="field">就诊人姓名<input name="name" maxlength="12" required placeholder="请填写就诊人姓名"></label>
   <label class="field">与本人关系<select name="relation">${join(['家人','本人','父母','子女','其他'],x=>'<option>'+x+'</option>')}</select></label>
-  <p class="hint" style="margin-bottom:16px">仅供模拟挂号，请勿填写真实个人信息。</p>
+  <p class="hint" style="margin-bottom:16px">资料仅保存在当前浏览器内，请勿填写真实个人信息。</p>
   <button class="btn wide" type="submit">保存就诊人</button></form>`));
 }
 let newPatientId='';
 function savePatient(form){
  const data=new FormData(form), name=String(data.get('name')).trim();
- if(!/^[\u3400-\u9fffA-Za-z· ]{2,12}$/.test(name)){toast('请填写 2 至 12 位中文或英文示例姓名');return}
+ if(!/^[\u3400-\u9fffA-Za-z· ]{2,12}$/.test(name)){toast('请填写 2 至 12 位中文或英文姓名');return}
  if(state.patients.some(p=>p.name===name)){toast('该就诊人已存在');return}
- const p={id:uid(),name,relation:data.get('relation'),cardNo:sampleCard()};
+ const p={id:uid(),name,relation:data.get('relation'),cardNo:generateCardNumber()};
  state.patients.push(p); save();
  if(params.has('booking')&&history.state?.from?.startsWith('/confirm/'))newPatientId=p.id;
  back('/patients');toast('已添加就诊人');
@@ -873,17 +1012,17 @@ function removePatient(id){
 }
 // 首页服务
 const bills={
- rx:{item:'复诊处方单',dept:'皮肤科',lines:[['示例外用乳膏 A','1 支','18.00'],['示例润肤乳 B','1 瓶','24.00']],sum:'42.00'},
+ rx:{item:'复诊处方单',dept:'皮肤科',lines:[['外用乳膏 A','1 支','18.00'],['润肤乳 B','1 瓶','24.00']],sum:'42.00'},
  lab:{item:'检验申请单',dept:'内分泌科',lines:[['血常规','1 次','20.00'],['血糖检测','1 次','6.00']],sum:'26.00'}
 };
 function bill(key){
  const b=bills[key],paid=state.bills[key];
- if(!paid)dock(act('pay','模拟缴费　¥'+b.sum,'btn grow',key));
+ if(!paid)dock(act('pay','记录缴费　¥'+b.sum,'btn grow',key));
  return card(`<div class="between"><h2>${b.item}</h2><span class="tag ${paid?'green':''}">${paid?'已缴费':'待缴费'}</span></div>
- <div class="spaced line">${fields([['就诊人',sampleName],['开单科室',b.dept],['医院',hospital]])}</div>`)+
+ <div class="spaced line">${fields([['就诊人',accountName],['开单科室',b.dept],['医院',hospital]])}</div>`)+
  card(`<h2>费用明细</h2>${join(b.lines,([name,count,value])=>`<div class="fee-row"><div>${name}　<span>${count}</span></div>¥${value}</div>`)}
  <div class="between spaced line">合计 ${fee(b.sum)}</div>`)+
- card(`<p class="hint">${paid?'模拟缴费已完成，没有产生实际扣费。':'示例账单，仅演示缴费流程，无需真实支付。'}</p>`);
+ card(`<p class="hint">${paid?'已更新本地缴费记录，未产生实际扣费。':'本账单仅保存在当前浏览器内，不会产生实际扣费。'}</p>`);
 }
 function followUp(){
  const list=state.records.filter(isCompleted);
@@ -903,21 +1042,21 @@ function consult(){
  return wrap(card(physician(d))+
  card(`<form id="consult-form">
  <label class="field">就诊人${r?'<p class="expert">'+esc(r.name)+'</p>':`<select name="patient">${join(state.patients,p=>`<option value="${p.id}" ${p.id===state.defaultPatient?'selected':''}>${esc(p.name)}</option>`)}</select>`}</label>
- <label class="field">问题描述<textarea name="question" maxlength="300" required placeholder="请填写模拟问题，不要输入真实病历或个人信息" rows="5"></textarea></label>
- <p class="hint" style="margin-bottom:14px">此为演示功能，提交后仅保存在本地，没有医生接收或回复。</p>
- <button type="submit" class="btn wide">模拟提交${r?'复诊申请':'咨询'}</button></form>`)+
- (list.length?card('<h2>本地提交记录</h2>'+join(list,v=>`<p class="hint line spaced">${esc(v.name)}　${v.date}</p><p>${esc(v.text)}</p>`)):''));
+ <label class="field">问题描述<textarea name="question" maxlength="300" required placeholder="请填写问题描述，不要输入真实病历或个人信息" rows="5"></textarea></label>
+ <p class="hint" style="margin-bottom:14px">内容仅保存在当前浏览器内，不会发送给医生。</p>
+ <button type="submit" class="btn wide">保存${r?'复诊申请':'咨询'}</button></form>`)+
+ (list.length?card('<h2>本地记录</h2>'+join(list,v=>`<p class="hint line spaced">${esc(v.name)}　${v.date}</p><p>${esc(v.text)}</p>`)):''));
 }
 function saveConsult(form){
  const data=new FormData(form),text=data.get('question').trim();
- if(!text){toast('请填写模拟问题');return}
+ if(!text){toast('请填写问题描述');return}
  const r=findRecord(params.get('follow'));
  state.questions.unshift({name:r?r.name:findPatient(data.get('patient')).name,date:relativeDate(),text,doc:part,kind:r?'在线复诊':'图文咨询'});
- save();render();toast('已提交，记录保存在本地');
+ save();render();toast('已保存到当前浏览器');
 }
 const guide={
- rules:['提供从今天起连续 7 天的示例号源。已过时段和满号时段不可选。','每次挂号需选择一名就诊人。同一就诊人不能在相同时段重复预约。','在预约开始前，可从「我的」进入「我的挂号」取消预约。取消后号源自动释放。','所有号源、收费及挂号信息均为示例，无法用于实际就诊。'],
- steps:['在首页选择科室，也可以在搜索框查找医生、科室或疾病。','选择医生、日期和时段，点击「下一步」。','选择就诊人并核对挂号信息，点击「确认提交」。','在「消息」查看挂号通知，在「我的挂号」查看就诊号和地点。']
+ rules:['可查看从今天起连续 7 天的排班。已过时段和满号时段不可选。','每次挂号需选择一名就诊人。同一就诊人不能在相同时段重复预约。','在预约开始前，可从「我的」进入「我的预约」取消预约。取消后号源自动释放。','号源和费用仅供参考，挂号记录仅保存在当前浏览器内，无法用于实际就诊。'],
+ steps:['在首页选择科室，也可以在搜索框查找医生、科室或疾病。','选择医生、日期和时段，点击「下一步」。','选择就诊人并核对挂号信息，点击「确认提交」。','在「消息」查看挂号通知，在「我的预约」查看就诊号和地点。']
 };
 function service(){
  const item=[...services,...promos].find(([key])=>key===part);
@@ -930,14 +1069,14 @@ function service(){
   case 'rx':case 'lab':body=bill(part);break;
   case 'drugs':case 'fees':{
    const rows=part==='drugs'?
-    [['示例外用乳膏 A','15 g / 支','18.00'],['示例润肤乳 B','100 mL / 瓶','24.00'],['生理性海水鼻腔喷雾','50 mL / 瓶','32.00'],['医用敷贴','10 片 / 盒','12.00']]:
+    [['外用乳膏 A','15 g / 支','18.00'],['润肤乳 B','100 mL / 瓶','24.00'],['生理性海水鼻腔喷雾','50 mL / 瓶','32.00'],['医用敷贴','10 片 / 盒','12.00']]:
     [['普通门诊挂号费','主治医师 · 次','15.00'],['专家门诊挂号费','副主任医师 · 次','25.00'],['专家门诊挂号费','主任医师 · 次','35.00'],['血常规','次','20.00'],['血糖检测','次','6.00']];
-   body=card(`<h2>${part==='drugs'?'药品与耗材目录':'门诊收费项目'}</h2><p class="hint">以下为示例项目和价格，仅供展示。</p>`+
+   body=card(`<h2>${part==='drugs'?'药品与耗材目录':'门诊收费项目'}</h2><p class="hint">项目和价格仅供参考，实际收费以医院公示为准。</p>`+
     join(rows,([name,unit,price])=>`<div class="fee-row"><div><strong>${name}</strong><span>${unit}</span></div>¥${price}</div>`));
    break;
   }
   case 'subjects':body=card(join(departments,d=>row('/doctors/'+d.id,d.name,'<small>门诊'+d.floor+'楼</small>')),'list');break;
-  case 'license':body=card('<h2>执业信息公示</h2><p class="hint">'+hospital+' · 示例医师名录</p>')+
+  case 'license':body=card('<h2>执业信息公示</h2><p class="hint">'+hospital+' · 医师名录仅供参考</p>')+
    join(departments,d=>card(`<h3>${d.name}</h3>`+join(doctors.filter(v=>v.dep===d),v=>row('/booking/'+v.id,v.name+'　'+v.rank,'<span class="tag green">在岗</span>'))));break;
   default:body=card(`<h2>${item[1]}</h2><ol>${join(guide[part],v=>'<li>'+v+'</li>')}</ol>`,'text')+goto('/departments','选择科室','btn wide spaced');
  }
@@ -946,7 +1085,7 @@ function service(){
 
 // 资讯
 const articles=[
- ['guide',0,'门诊预约挂号与就诊服务指南',0,['本院演示系统提供七天内的预约号源。可在首页选择特色专科，或点击「查看更多」浏览全部科室。','确认预约前，请核对就诊人、科室和时段。预约后，消息页会新增一条挂号成功通知。','如需调整时间，请先在「我的挂号」中取消原预约，再选择合适的时段。']],
+ ['guide',0,'门诊预约挂号与就诊服务指南',0,['可查看未来七天的排班，挂号记录仅保存在当前浏览器内。可在首页选择特色专科，或点击「查看更多」浏览全部科室。','确认预约前，请核对就诊人、科室和时段。预约后，消息页会新增一条挂号成功通知。','如需调整时间，请先在「我的预约」中取消原预约，再选择合适的时段。']],
  ['log',1,'如何整理个人健康记录',1,['可以按日期整理每次就诊的科室、检查名称和报告，把想向医生了解的事项列在同一页。','记录日常变化时，写下时间、持续多久以及当时的活动，方便在就诊时回顾经过。','收好纸质资料，电子文档按年月分类，妥善保护姓名和证件号码等个人信息。']],
  ['floor',0,'门诊楼各科室楼层分布公告',3,Array.from('一二三四五',f=>'门诊'+f+'楼设有'+departments.filter(d=>d.floor===f).map(d=>d.name).join('、')+'。')],
  ['questions',1,'复诊前，试试这样整理问题清单',5,['复诊前可以回顾上次就诊的记录，将希望医生解答的问题按重要程度排列。','把检查报告按时间整理好，标记需要进一步了解的项目。也可以提前写下两次就诊之间发生的变化。','沟通时，可记录医生解释的要点，遇到听不懂的地方及时询问。']]
@@ -970,7 +1109,7 @@ function article(){
 const pages={
  home,departments:allDepartments,search:searchPage,doctors:doctorsPage,booking,confirm:confirmPage,
  success:successPage,record:appointmentPage,appointment:appointmentPage,records,messages,'notice-detail':notices,
- notifications:notices,review:reviewPage,reviews,me,patients,'add-patient':addPatient,settings,
+ notifications:notices,review:reviewPage,reviews,me,patients,'add-patient':addPatient,settings,'account-settings':accountSettings,
  service,consult,news,article
 };
 function render(keepScroll=false){
@@ -1005,10 +1144,12 @@ const actions={
  'remove-patient':removePatient,
  'set-default':id=>{state.defaultPatient=id;save();render(true);toast('默认就诊人已更新')},
  'toggle-badge':()=>{state.showBadge=!state.showBadge;save();render(true)},
+ 'account-field':showAccountField,'close-account':closeAccount,
+ 'settings-help':label=>askConfirm(label,settingsHelp[label],'知道了'),
  rate:n=>{chosenStars=Number(n);$('#rating').innerHTML=starsMarkup(chosenStars,true);$('#score').textContent=ratings[chosenStars]},
  category:category=>update({category},false),
- pay:key=>askConfirm('确认模拟缴费','演示金额 ¥'+bills[key].sum+'，不会产生实际扣费。','确认缴费',()=>{
-   state.bills[key]=true;save();render();toast('模拟缴费成功');
+ pay:key=>askConfirm('确认记录缴费','账单金额 ¥'+bills[key].sum+'，仅更新本地记录，不会产生实际扣费。','确认记录',()=>{
+   state.bills[key]=true;save();render();toast('缴费记录已保存');
  })
 };
 $('#app').addEventListener('click',event=>{
